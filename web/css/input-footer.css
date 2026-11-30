@@ -1,0 +1,107 @@
+/* Footer do INPUT, igual em todos os sites. */
+@font-face {
+  font-family: "INPUT Serif";
+  src: url("../fonts/noto-serif.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.input-footer {
+  background: #001a6e;
+  color: #fff;
+  font-family: "INPUT Serif", "Noto Serif", Georgia, serif;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.input-footer * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+
+.input-footer .input-footer-colunas {
+  display: grid;
+  grid-template-columns: 1.1fr 1.3fr 1fr;
+  gap: 48px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 44px 32px 40px;
+}
+
+.input-footer .input-footer-marca {
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.input-footer .input-footer-nome {
+  margin-top: 12px;
+  max-width: 27ch;
+  color: #dbe2f6;
+}
+
+.input-footer h2 {
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.input-footer ul {
+  list-style: none;
+}
+
+.input-footer li {
+  margin-bottom: 11px;
+}
+
+.input-footer a,
+.input-footer a:visited,
+.input-footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.input-footer a:hover {
+  text-decoration-color: #fff;
+  text-decoration-thickness: 2px;
+}
+
+.input-footer a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.input-footer li a {
+  font-weight: 700;
+}
+
+.input-footer li span {
+  display: block;
+  color: #c5d0ee;
+  font-size: 12.5px;
+}
+
+.input-footer .input-footer-github {
+  margin-top: 18px;
+}
+
+@media (max-width: 700px) {
+  .input-footer .input-footer-colunas {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

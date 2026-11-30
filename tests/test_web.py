@@ -9,7 +9,10 @@ from tests.builders import NOW, StandardWorldCase
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
-ALLOWED_HOSTS = {"github.com", "raw.githubusercontent.com", "creativecommons.org", "www.w3.org"}
+ALLOWED_HOSTS = {
+    "github.com", "raw.githubusercontent.com", "creativecommons.org", "www.w3.org",
+    "cnaportal.netlify.app", "cnainput.github.io",
+}
 
 # Os nomes das empresas são escritos por utilizadores do Discord: nada pode interpretá-los como HTML ou código.
 FORBIDDEN_JS = {
@@ -108,7 +111,8 @@ class SiteTests(unittest.TestCase):
         for path in files("*.css"):
             text = path.read_text(encoding="utf-8")
             self.assertNotIn("@import", text, path.name)
-            self.assertNotIn("url(", text, path.name)
+            # Só letras alojadas no próprio site.
+            self.assertNotRegex(text, r"url\((?!\"\.\./fonts/[\w-]+\.woff2\"\))", path.name)
 
     def test_pagina_inicial(self):
         html = (WEB / "index.html").read_text(encoding="utf-8")

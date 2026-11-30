@@ -12,6 +12,7 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/input-footer.css">
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -36,11 +37,33 @@
     <p class="note">Este site precisa de JavaScript para mostrar os dados. Sem ele, os ficheiros continuam acessíveis na <a href="api.html">API estática</a> e no <a href="https://github.com/CNAinput/dailydumps">repositório do GitHub</a>.</p>
   </noscript>
 </main>
-<footer class="site-footer">
+<div class="site-footer">
   <div class="wrap">
     <p>Os valores estão em coins (¢), a moeda fictícia da economia virtual da CNA.</p>
     <p>Dados sob a licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt" rel="noopener noreferrer">CC BY 4.0</a>. Atribuição sugerida: «Arquivo de dados do mercado da CNA, licença CC BY 4.0». O código tem licença MIT.</p>
-    <p>Mantido pelo Instituto de Plataformas e Utilidades Tecnológicas da CNA. <a href="https://github.com/CNAinput/dailydumps" rel="noopener noreferrer">Repositório no GitHub</a> · <a href="api.html">API estática</a></p>
+    <p><a href="https://github.com/CNAinput/dailydumps" rel="noopener noreferrer">Repositório no GitHub</a> · <a href="api.html">API estática</a></p>
+  </div>
+</div>
+<footer class="input-footer">
+  <div class="input-footer-colunas">
+    <div>
+      <p class="input-footer-marca">INPUT</p>
+      <p class="input-footer-nome">Instituto Nacional de Plataformas e Utilidades Tecnológicas da CNA</p>
+    </div>
+    <nav aria-label="Projetos do INPUT">
+      <h2>Projetos</h2>
+      <ul>
+        <li><a href="https://cnaportal.netlify.app/">CNA Portal</a><span>Site oficial da CNA</span></li>
+        <li><a href="https://cnainput.github.io/verdade-eleitoral/">Verdade Eleitoral</a><span>Resultados eleitorais oficiais</span></li>
+        <li><a href="https://cnainput.github.io/dailydumps/">Daily Dumps</a><span>Arquivo público dos dados do mercado</span></li>
+        <li><a href="https://cnainput.github.io/bussola/">Bússola Eleitoral</a><span>Questionário de posição política</span></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Links Úteis</h2>
+      <p>O INPUT é instituído pelo <a href="https://cnaportal.netlify.app/#/documents/92">Decreto-Lei 20/2026</a>.</p>
+      <p class="input-footer-github"><a href="https://github.com/CNAinput">GitHub do INPUT ↗</a></p>
+    </div>
   </div>
 </footer>
 <div id="anuncios" class="sr-only" aria-live="polite" aria-atomic="true"></div>
