@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-29",
+  "market_cap_available": true,
+  "indices": [
+    {
+      "code": "P&P10",
+      "name": "Índice P&P10",
+      "open": 114.29,
+      "close": 106.95,
+      "change_pct": -6.42
+    },
+    {
+      "code": "PPA10",
+      "name": "Índice P&P Ativos 10",
+      "open": 418.19,
+      "close": 415.27,
+      "change_pct": -0.7
+    }
+  ],
+  "biggest_riser": {
+    "code": "P&PEP",
+    "asset_type": "company",
+    "name": "Padrões&Pobres,E.P.",
+    "open": 5.14,
+    "close": 5.65,
+    "change_pct": 9.92
+  },
+  "biggest_faller": {
+    "code": "NEWTE",
+    "asset_type": "company",
+    "name": "NovaTecnologia,S.A.",
+    "open": 14.01,
+    "close": 12.55,
+    "change_pct": -10.42
+  },
+  "calm_day": false,
+  "top_market_cap": [
+    {
+      "rank": 1,
+      "code": "NEWTE",
+      "name": "NovaTecnologia,S.A.",
+      "market_cap": 2863533.5
+    },
+    {
+      "rank": 2,
+      "code": "2020T",
+      "name": "2020investimentos",
+      "market_cap": 1502533.21
+    },
+    {
+      "rank": 3,
+      "code": "P&PEP",
+      "name": "Padrões&Pobres,E.P.",
+      "market_cap": 1168197.93
+    }
+  ],
+  "total_market_cap": 6152121.71,
+  "companies_count": 6
+}
