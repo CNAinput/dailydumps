@@ -20,10 +20,18 @@
     {
       "code": "NEWTE",
       "asset_type": "company",
-      "percentage": 40,
-      "distribution_days": 10,
-      "next_distribution": "2026-12-10T23:00:00.000000Z",
-      "last_distribution": "2026-11-30T23:00:00.000000Z"
+      "percentage": 25,
+      "distribution_days": 7,
+      "next_distribution": "2026-12-08T23:00:00.000000Z",
+      "last_distribution": "2026-12-01T21:58:46.912007Z"
+    },
+    {
+      "code": "NTENV",
+      "asset_type": "asset",
+      "percentage": 50,
+      "distribution_days": 14,
+      "next_distribution": "2026-12-15T23:00:00.000000Z",
+      "last_distribution": "2026-12-01T21:59:43.501255Z"
     },
     {
       "code": "P&PNV",

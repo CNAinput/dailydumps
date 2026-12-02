@@ -550,6 +550,14 @@
       "source": "daily",
       "partial": false,
       "dividend_payouts": 2
+    },
+    "2026-12-01": {
+      "generated_at": "2026-12-02T17:28:27Z",
+      "rows": 1836,
+      "sha256": "4ccc62828e51caad252d9a0606d51d3ba7bebb7eb10bd3b2c5bcb2700f5e8a36",
+      "source": "backfill",
+      "partial": false,
+      "dividend_payouts": 0
     }
   }
 }
