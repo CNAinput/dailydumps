@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "market_cap_available": false,
+  "indices": [
+    {
+      "code": "P&P10",
+      "name": "Índice P&P10",
+      "open": 134.11,
+      "close": 142.44,
+      "change_pct": 6.21
+    },
+    {
+      "code": "PPA10",
+      "name": "Índice P&P Ativos 10",
+      "open": 204.16,
+      "close": 194.79,
+      "change_pct": -4.59
+    }
+  ],
+  "biggest_riser": {
+    "code": "2020T",
+    "asset_type": "company",
+    "name": "2020investimentos",
+    "open": 4.47,
+    "close": 5.17,
+    "change_pct": 15.66
+  },
+  "biggest_faller": {
+    "code": "STMEP",
+    "asset_type": "company",
+    "name": "SurvivalTM,E.P.",
+    "open": 0.66,
+    "close": 0.59,
+    "change_pct": -10.61
+  },
+  "calm_day": false,
+  "top_market_cap": null,
+  "total_market_cap": null,
+  "companies_count": null
+}

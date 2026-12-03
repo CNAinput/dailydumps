@@ -558,6 +558,14 @@
       "source": "backfill",
       "partial": false,
       "dividend_payouts": 0
+    },
+    "2026-12-02": {
+      "generated_at": "2026-12-03T21:34:22Z",
+      "rows": 1828,
+      "sha256": "92794160f7734f192f06b1d29ea445bf2fea94d42f5e8c0d6992fabefc4b31ba",
+      "source": "backfill",
+      "partial": false,
+      "dividend_payouts": 1
     }
   }
 }
