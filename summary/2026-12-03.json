@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "market_cap_available": false,
+  "indices": [
+    {
+      "code": "P&P10",
+      "name": "Índice P&P10",
+      "open": 142.44,
+      "close": 174.38,
+      "change_pct": 22.42
+    },
+    {
+      "code": "PPA10",
+      "name": "Índice P&P Ativos 10",
+      "open": 194.79,
+      "close": 185.76,
+      "change_pct": -4.64
+    }
+  ],
+  "biggest_riser": {
+    "code": "2020T",
+    "asset_type": "company",
+    "name": "2020investimentos",
+    "open": 5.26,
+    "close": 9.44,
+    "change_pct": 79.47
+  },
+  "biggest_faller": {
+    "code": "ACFCP",
+    "asset_type": "asset",
+    "name": "Porto",
+    "open": 1.08,
+    "close": 0.99,
+    "change_pct": -8.33
+  },
+  "calm_day": false,
+  "top_market_cap": null,
+  "total_market_cap": null,
+  "companies_count": null
+}
