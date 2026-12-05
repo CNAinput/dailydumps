@@ -1,9 +1,11 @@
 """Leitura dos dados públicos: só GET e a RPC de agregados."""
 
+from datetime import date
+
 from .client import parse_json
 from .errors import ValidationError
 from .fmt import to_decimal
-from .model import Instrument
+from .model import ASSET_TYPES, Close, Instrument
 from .timeutil import format_utc, format_utc_seconds, lisbon_date, parse_timestamp
 
 PRICE_COLUMNS = "code,asset_type,price,timestamp,guild_id"
@@ -12,6 +14,9 @@ ASSET_COLUMNS = "code,name,current_price,shares_total,is_index,is_share_class,ow
 DIVIDEND_COLUMNS = "code,asset_type,percentage,distribution_days,next_distribution,last_distribution"
 TAX_COLUMNS = "juros,income,iva,last_changed"
 PAYOUT_COLUMNS = "code,asset_type,paid_at,percentage,pool,total_paid,total_shares,origin,payments,guild_id"
+CLOSE_COLUMNS = "day,snapshot_at,origin,instruments"
+# A base de dados apaga os fechos depois disto.
+CLOSE_RETENTION_DAYS = 15
 
 
 def _instrument(row, asset_type):
@@ -80,6 +85,29 @@ class Source:
             except (KeyError, ValueError, TypeError) as exc:
                 raise ValidationError(f"Agregado de shares ilegível: {exc}") from exc
         return held
+
+    def closes(self, since):
+        """Fechos gravados pela base de dados desde `since`, por dia."""
+        params = [("select", CLOSE_COLUMNS), ("day", f"gte.{since.isoformat()}"), ("order", "day.asc")]
+        found = {}
+        for row in self.client.select("market_closes", params):
+            try:
+                day = date.fromisoformat(row["day"])
+                instruments, held = [], {}
+                for item in row["instruments"]:
+                    if item["asset_type"] not in ASSET_TYPES:
+                        raise ValueError("tipo desconhecido")
+                    inst = _instrument(item, item["asset_type"])
+                    instruments.append(inst)
+                    held[inst.key] = int(item["held_shares"])
+                    if held[inst.key] < 0:
+                        raise ValueError("shares negativas")
+                if day in found or not instruments:
+                    raise ValueError("fecho repetido ou vazio")
+                found[day] = Close(parse_timestamp(row["snapshot_at"]), row["origin"], instruments, held)
+            except (KeyError, ValueError, TypeError) as exc:
+                raise ValidationError(f"Fecho de mercado ilegível: {exc}") from exc
+        return found
 
     def dividend_policies(self):
         rows = self.client.select("dividends", [("select", DIVIDEND_COLUMNS), ("order", "code.asc,asset_type.asc")])

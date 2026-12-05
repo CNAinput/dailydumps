@@ -2,13 +2,16 @@
 
 from dataclasses import dataclass, field
 from datetime import timedelta
+from decimal import Decimal
 
 from . import events as ev
 from . import payouts as po
 from .errors import ImmutabilityError, ValidationError
-from .fmt import csv_bytes, json_bytes
+from .fmt import csv_bytes, json_bytes, read_csv
+from .model import Tick
 from .ohlc import OHLC_HEADER, PRICES_HEADER, compute_ohlc, merge_ohlc, prices_rows
 from .snapshot import build_registry, build_snapshot
+from .source import CLOSE_RETENTION_DAYS
 from .store import (
     DIVIDENDS, EVENTS, INSTRUMENTS, MANIFEST, OHLC, OHLC_ADJUSTED, STATUS, SUMS, TAXES,
     SCHEMA_VERSION, Transaction, sha256_hex, status_bytes, sums_text,
@@ -16,7 +19,7 @@ from .store import (
 from .summary import build_summary
 from .timeutil import (
     RETENTION_DAYS, day_window, format_utc_seconds, last_closed_day, lisbon_date, may_be_cut_by_retention,
-    open_instant,
+    open_instant, parse_date, parse_timestamp,
 )
 from .validate import build_ticks, check_current_prices, gap_warnings, missing_instrument_warnings
 
@@ -31,6 +34,18 @@ class RunResult:
     snapshot_day: object = None
     written: list = field(default_factory=list)
     payouts: int = 0
+    filled: list = field(default_factory=list)
+
+
+def _from_close(day, close):
+    return build_snapshot(day, close.at, close.instruments, close.held, close.origin)
+
+
+def _registry(snapshot, previous):
+    """Registo novo, ou None se o atual for mais recente."""
+    if previous and previous.get("snapshot_date", "") > snapshot["date"]:
+        return None
+    return json_bytes(build_registry(snapshot, previous))
 
 
 class Generator:
@@ -76,16 +91,22 @@ class Generator:
             days = [only]
         else:
             days = self.missing_days(existing, forward_only=True)
-        if not days:
-            return self._nothing_to_do(last_closed)
-        return self._generate(days, allow_snapshot=True, regenerate=False)
+        if days:
+            result = self._generate(days, allow_snapshot=True, regenerate=False)
+        else:
+            result = self._nothing_to_do(last_closed)
+        result.filled = self.fill_snapshots()
+        return result
 
     def run_backfill(self, start=None):
         existing = self.repo.price_days()
         days = self.missing_days(existing, lower=start, use_horizon=False)
-        if not days:
-            return self._nothing_to_do(last_closed_day(self.now))
-        return self._generate(days, allow_snapshot=False, regenerate=False)
+        if days:
+            result = self._generate(days, allow_snapshot=False, regenerate=False)
+        else:
+            result = self._nothing_to_do(last_closed_day(self.now))
+        result.filled = self.fill_snapshots()
+        return result
 
     def run_regenerate(self, day):
         if day > last_closed_day(self.now):
@@ -93,6 +114,40 @@ class Generator:
         if day not in self.repo.price_days():
             raise ValidationError(f"O dia {day} não tem ficheiro para regenerar. Usa day ou backfill para o criar.")
         return self._generate([day], allow_snapshot=False, regenerate=True)
+
+    def fill_snapshots(self):
+        """Completa os dias arquivados sem snapshot que têm fecho gravado."""
+        repo = self.repo
+        manifest = repo.load_manifest()
+        horizon = lisbon_date(self.now) - timedelta(days=CLOSE_RETENTION_DAYS)
+        pending = [
+            parse_date(text) for text, entry in manifest["days"].items()
+            if entry["source"] == "backfill" and parse_date(text) >= horizon
+        ]
+        if not pending:
+            return []
+        closes = self.source.closes(min(pending))
+        days = sorted(d for d in pending if d in closes)
+        if not days:
+            return []
+        tx = Transaction(repo)
+        registry = repo.read_json(INSTRUMENTS)
+        for day in days:
+            snapshot = _from_close(day, closes[day])
+            _, rows = read_csv(repo.read(repo.prices_rel(day)))
+            ticks = [Tick(parse_timestamp(r[0]), r[1], r[2], Decimal(r[3])) for r in rows]
+            meta = {i.key: i for i in closes[day].instruments}
+            manifest["days"][day.isoformat()]["source"] = "daily"
+            tx.put(repo.snapshot_rel(day), json_bytes(snapshot))
+            tx.put(repo.summary_rel(day), json_bytes(build_summary(day, ticks, meta, snapshot)))
+            payload = _registry(snapshot, registry)
+            if payload is not None:
+                tx.put(INSTRUMENTS, payload)
+                registry = build_registry(snapshot, registry)
+        tx.put(MANIFEST, json_bytes(manifest))
+        tx.put(SUMS, sums_text(tx))
+        tx.commit()
+        return days
 
     def _nothing_to_do(self, last_closed):
         self.log(f"Nada a fazer: os dias fechados até {last_closed} já estão arquivados.")
@@ -175,10 +230,10 @@ class Generator:
             problems = check_current_prices(last_closed, data[last_closed][0], instruments)
             if problems:
                 raise ValidationError(problems)
-        snapshot_day = last_closed if allow_snapshot and at_close else None
-        snapshot = None
-        if snapshot_day is not None:
-            snapshot = build_snapshot(snapshot_day, now, instruments, self.source.held_shares())
+        closes = self.source.closes(min(todo))
+        snapshots = {d: _from_close(d, closes[d]) for d in todo if d in closes and not regenerate}
+        if allow_snapshot and at_close and last_closed not in snapshots:
+            snapshots[last_closed] = build_snapshot(last_closed, now, instruments, self.source.held_shares())
 
         policies = self.source.dividend_policies()
         taxes = self.source.taxes()
@@ -191,10 +246,12 @@ class Generator:
             ticks, partial = data[day]
             old_entry = manifest["days"].get(day.isoformat())
             replaced = repo.read(repo.prices_rel(day)) is not None
-            if replaced and old_entry:
-                label = old_entry["source"]
-            else:
-                label = "daily" if day == snapshot_day else "backfill"
+            day_snapshot = snapshots.get(day)
+            if regenerate:
+                day_snapshot = repo.read_json(repo.snapshot_rel(day), exact=True)
+                if day_snapshot is None and day in closes:
+                    day_snapshot = snapshots[day] = _from_close(day, closes[day])
+            label = "daily" if day_snapshot is not None else "backfill"
             entry = {
                 "generated_at": stamp, "rows": len(ticks), "sha256": sha256_hex(files[day]),
                 "source": label, "partial": partial,
@@ -216,16 +273,15 @@ class Generator:
                 tx.put(repo.payouts_rel(day), payout_files[day])
                 result.payouts += entry["dividend_payouts"]
             new_rows[day] = compute_ohlc(day, ticks)
-            if day == snapshot_day:
-                day_snapshot = snapshot
-            else:
-                day_snapshot = repo.read_json(repo.snapshot_rel(day), exact=True) if regenerate else None
             tx.put(repo.summary_rel(day), json_bytes(build_summary(day, ticks, meta, day_snapshot)))
             result.ticks += len(ticks)
 
-        if snapshot is not None:
-            tx.put(repo.snapshot_rel(snapshot_day), json_bytes(snapshot))
-            tx.put(INSTRUMENTS, json_bytes(build_registry(snapshot, repo.read_json(INSTRUMENTS))))
+        for day, snapshot in sorted(snapshots.items()):
+            tx.put(repo.snapshot_rel(day), json_bytes(snapshot))
+        if snapshots:
+            registry = _registry(snapshots[max(snapshots)], repo.read_json(INSTRUMENTS))
+            if registry is not None:
+                tx.put(INSTRUMENTS, registry)
         tx.put(DIVIDENDS, json_bytes({"schema_version": SCHEMA_VERSION, "policies": policies}))
         if taxes is not None:
             tx.put(TAXES, json_bytes(dict({"schema_version": SCHEMA_VERSION}, **taxes)))
@@ -242,7 +298,7 @@ class Generator:
 
         result.written = tx.commit()
         result.days = todo
-        result.snapshot_day = snapshot_day
+        result.snapshot_day = max(snapshots, default=None)
         return result
 
 

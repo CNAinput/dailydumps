@@ -38,6 +38,7 @@ class World:
         self.held = {}
         self.base = {}
         self.dividend_payouts = []
+        self.market_closes = []
         self._id = 0
 
     def add_company(self, code, name, price, shares_total=100000, created=date(2026, 8, 1)):
@@ -74,6 +75,21 @@ class World:
             "payments": payments,
         })
         return self.dividend_payouts[-1]
+
+    def add_close(self, day, origin="db"):
+        """Fecho como a tabela market_closes o devolve."""
+        rows = [dict(r, asset_type="company", is_index=False, is_share_class=False, owner_company_code=None)
+                for r in self.companies]
+        rows += [dict(r, asset_type="asset") for r in self.assets]
+        keys = ("code", "name", "asset_type", "is_index", "is_share_class", "owner_company_code",
+                "current_price", "shares_total")
+        self.market_closes.append({
+            "day": day.isoformat(), "snapshot_at": local(day, 23, 2), "origin": origin,
+            "instruments": [
+                dict({k: r[k] for k in keys}, held_shares=self.held.get((r["code"], r["asset_type"]), 0))
+                for r in rows
+            ],
+        })
 
     def standard(self):
         self.add_company("NEWTE", "NovaTecnologia,S.A.", 11.32, shares_total=300000)
@@ -138,7 +154,7 @@ class World:
             tables={
                 "price_history": self.price_history, "companies": self.companies, "assets": self.assets,
                 "dividends": self.dividends, "server_taxes": self.server_taxes,
-                "dividend_payouts": self.dividend_payouts,
+                "dividend_payouts": self.dividend_payouts, "market_closes": self.market_closes,
             },
             rpcs={"rpc_get_market_aggregates": lambda: [
                 {"code": c, "asset_type": t, "held_shares": n} for (c, t), n in self.held.items()

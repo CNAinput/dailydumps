@@ -77,37 +77,35 @@ jobs:
         run: python -m cnadump verify
 
       - name: Guardar as alterações
-        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Sem alterações para guardar."
           else
             git commit -m "Dados: $(jq -r .last_date status.json)"
             git pull --rebase origin "$GITHUB_REF_NAME"
             git push origin "HEAD:$GITHUB_REF_NAME"
-            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Abrir issues para eventos por registar
         run: python -m cnadump pending open
 
       - name: Gerar a API estática
-        if: steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         run: python -m cnadump build-pages _site
 
       - name: Carregar a API estática
-        if: steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: _site
 
+      # O artefacto demora a ficar visível para o deploy.
+      - name: Esperar pelo artefacto
+        run: sleep 30
+
       - name: Publicar no GitHub Pages
         id: deployment
-        if: steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         uses: actions/deploy-pages@v5.0.1
 
       - name: Ping de sucesso

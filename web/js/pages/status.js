@@ -59,7 +59,7 @@ export async function render(ctx) {
       "ul",
       null,
       h("li", null, "Um dia é o dia civil de Lisboa. Há dias de 23 e de 25 horas, mas o mercado abre sempre das 11:00 às 23:00."),
-      h("li", null, "«Arquivado no fecho» tem snapshot, por isso tem capitalização. «Arquivado depois do fecho» (backfill) não tem, porque as shares detidas no passado não se reconstituem."),
+      h("li", null, "«Com capitalização» tem snapshot das shares detidas no fecho, que a base de dados grava mesmo que o arquivo se atrase. «Sem capitalização» (backfill) não tem esse registo."),
       h("li", null, "«Poucos ticks» marca os dias com menos de 80 % da mediana dos ticks diários. Os ficheiros refletem o que a base de dados tinha."),
       h("li", null, "Os ficheiros de dias passados não mudam. Os splits ajustam-se na série ajustada, a partir dos eventos registados."),
       h(

@@ -64,8 +64,8 @@ export function kvList(pairs) {
 export function dayChips(day, baseline) {
   const chips = [
     day.source === "daily"
-      ? chip("Arquivado no fecho", "ok", "Gerado logo a seguir ao fecho, com snapshot da capitalização.")
-      : chip("Arquivado depois do fecho", "info", "Gerado depois de o mercado reabrir: não tem snapshot nem capitalização."),
+      ? chip("Com capitalização", "ok", "Tem snapshot das shares detidas no fecho.")
+      : chip("Sem capitalização", "info", "Não há registo das shares detidas no fecho deste dia."),
   ];
   if (day.partial) chips.push(chip("Parcial", "warn", "A retenção do bot pode ter apagado os primeiros ticks deste dia."));
   if (isLowDay(day, baseline)) chips.push(chip("Poucos ticks", "warn", "Tem menos ticks do que o habitual."));
@@ -94,7 +94,7 @@ export function dayNotes(day, baseline) {
       h(
         "p",
         { class: "note" },
-        "Dia arquivado depois do fecho (backfill): não tem snapshot e a capitalização não está disponível, " +
+        "Dia sem snapshot (backfill): a capitalização não está disponível, " +
           "porque a história das shares detidas não se reconstitui.",
       ),
     );

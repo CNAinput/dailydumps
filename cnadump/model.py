@@ -35,3 +35,13 @@ class Instrument:
     @property
     def key(self):
         return (self.code, self.asset_type)
+
+
+@dataclass(frozen=True)
+class Close:
+    """Estado do mercado gravado pela base de dados depois do fecho."""
+
+    at: object
+    origin: str
+    instruments: list
+    held: dict

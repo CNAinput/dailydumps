@@ -22,10 +22,13 @@ Este documento regista o que o arquivo lê da base de dados e como o acesso foi 
 | `dividends` | `code`, `asset_type`, `percentage`, `distribution_days`, `next_distribution`, `last_distribution` | text, text, double precision, integer, timestamptz, timestamptz |
 | `server_taxes` | `juros`, `income`, `iva`, `last_changed` | double precision (3), timestamptz |
 | `dividend_payouts` | `code`, `asset_type`, `paid_at`, `percentage`, `pool`, `total_paid`, `total_shares`, `origin`, `payments`, `guild_id` (ordenação extra por `id`) | text, text, timestamptz, double precision, numeric(16,2), numeric(16,2), bigint, text, jsonb, bigint |
+| `market_closes` | `day`, `snapshot_at`, `origin`, `instruments` | date, timestamptz, text (`db` ou `reconstruction`), jsonb |
 
 A tabela `dividend_payouts` foi criada em 2026-10-30 (migração `0033_dividend_payouts`) para este arquivo: o bot escreve nela uma linha por pagamento de dividendos (`process_dividend`) e a chave anónima só a lê (política RLS `guild_id = cna_guild_id()`, sem política de escrita e sem privilégios de escrita para `anon` nem `authenticated`). A tarefa `prune_old_data` do bot apaga as linhas com mais de 14 dias (`DIVIDEND_PAYOUTS_RETENTION_DAYS` no bot, igual a `RETENTION_DAYS` em `cnadump/payouts.py`; mudar um sem o outro desalinha o aviso do arquivo), porque o arquivo as copia no próprio dia. Cada elemento de `payments` tem `beneficiary` (nome público), `kind`, `shares` e `amount`, e não tem nenhum identificador. O arquivo só lê esta tabela nos dias a partir de 2026-10-30, e copia dos `payments` apenas esses quatro campos.
 
 A função `rpc_get_market_aggregates()` devolve uma linha por instrumento com shares detidas: `code` (text), `asset_type` (text), `held_shares` (bigint). Os instrumentos sem nenhuma share detida não aparecem, e o arquivo trata-os como zero.
+
+A tabela `market_closes` (migração `0043_market_closes`) guarda o estado do mercado em cada fecho: a base de dados grava-o sozinha (`pg_cron`) e apaga os registos com mais de 15 dias. Cada elemento de `instruments` tem `code`, `name`, `asset_type`, `is_index`, `is_share_class`, `owner_company_code`, `current_price`, `shares_total` e `held_shares`, sem nenhum identificador. A chave anónima só a lê.
 
 ### Colunas que nunca são lidas
 

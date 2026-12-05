@@ -7,7 +7,7 @@ from .timeutil import format_utc_seconds
 SCHEMA_VERSION = 1
 
 
-def build_snapshot(day, snapshot_at, instruments, held):
+def build_snapshot(day, snapshot_at, instruments, held, origin=None):
     """Instantâneo no fecho. A capitalização usa as shares em circulação, nunca `shares_total`."""
     items = []
     for inst in sorted(instruments, key=lambda i: (i.code, i.asset_type)):
@@ -24,12 +24,15 @@ def build_snapshot(day, snapshot_at, instruments, held):
             "shares_in_circulation": circulating,
             "market_cap": quantize(inst.price * circulating, 2),
         })
-    return {
+    snapshot = {
         "schema_version": SCHEMA_VERSION,
         "date": day.isoformat(),
         "snapshot_at": format_utc_seconds(snapshot_at),
         "instruments": items,
     }
+    if origin == "reconstruction":
+        snapshot["origin"] = origin
+    return snapshot
 
 
 def build_registry(snapshot, previous=None):

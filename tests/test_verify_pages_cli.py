@@ -387,7 +387,7 @@ class CliTests(StandardWorldCase):
         code, out = self.run_cli("day")
         self.assertEqual(code, 0)
         self.assertIn("Nada a fazer", out)
-        self.assertEqual(self.fake.calls, [])
+        self.assertEqual([path for _, path, _ in self.fake.calls], ["/rest/v1/market_closes"])
 
     def test_dia_fechado_por_arquivar_e_um_erro(self):
         with mock.patch("cnadump.cli.Generator.run_day", return_value=RunResult()):

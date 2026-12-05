@@ -102,6 +102,8 @@ def report(ctx, result):
             ctx.out(f"Snapshot de {result.snapshot_day} guardado.")
         if result.payouts:
             ctx.out(f"Pagamentos de dividendos arquivados: {result.payouts}.")
+    if result.filled:
+        ctx.out(f"Capitalização completada em: {describe_days(result.filled)}.")
 
 
 def cmd_day(args, ctx):

@@ -7,6 +7,7 @@ from cnadump.client import Response
 from cnadump.errors import ImmutabilityError, ValidationError
 from cnadump.fmt import read_csv, tidy, quantize
 from cnadump.store import sha256_hex
+from cnadump.verify import verify_repo
 from tests.builders import D25, D26, D27, NOW, PipelineCase, StandardWorldCase, lisbon_now, local
 
 
@@ -77,6 +78,55 @@ class FirstRunTests(StandardWorldCase):
         self.assertEqual(Decimal(achip[6]), Decimal(str(ticks[-1]["price"])))
 
 
+class RecordedCloseTests(StandardWorldCase):
+    def sources(self):
+        manifest = json.loads(self.tree()["manifest.json"])
+        return {k: v["source"] for k, v in manifest["days"].items()}
+
+    def assert_verified(self):
+        self.assertEqual(verify_repo(self.repo).errors, [])
+
+    def test_dias_atrasados_com_fecho_gravado_tem_capitalizacao(self):
+        self.world.add_close(D25)
+        self.world.add_close(D26, origin="reconstruction")
+        self.world.held[("NEWTE", "company")] = 1
+        late = lisbon_now(date(2026, 10, 28), 15)
+        result = self.generator(late).run_day()
+        self.assertEqual(result.snapshot_day, D26)
+        self.assertEqual(
+            self.sources(), {"2026-10-25": "daily", "2026-10-26": "daily", "2026-10-27": "backfill"}
+        )
+        first = json.loads(self.tree()["snapshots/2026-10-25.json"])
+        newte = [i for i in first["instruments"] if i["code"] == "NEWTE"][0]
+        self.assertEqual(newte["shares_in_circulation"], 147299)
+        self.assertNotIn("origin", first)
+        self.assertEqual(json.loads(self.tree()["snapshots/2026-10-26.json"])["origin"], "reconstruction")
+        self.assert_verified()
+
+    def test_fecho_que_chega_depois_completa_o_dia_arquivado(self):
+        self.generator(NOW).run_day()
+        prices = self.tree()["prices/2026/2026-10-25.csv"]
+        registry = self.tree()["instruments.json"]
+        self.world.add_close(D25)
+        result = self.generator(NOW).run_day()
+        self.assertEqual(result.filled, [D25])
+        self.assertEqual(self.sources()["2026-10-25"], "daily")
+        self.assertTrue(json.loads(self.tree()["summary/2026-10-25.json"])["market_cap_available"])
+        self.assertEqual(self.tree()["prices/2026/2026-10-25.csv"], prices)
+        self.assertEqual(self.tree()["instruments.json"], registry)
+        self.assert_verified()
+        before = self.tree()
+        self.assertEqual(self.generator(NOW).run_day().filled, [])
+        self.assertEqual(self.tree(), before)
+
+    def test_fecho_ilegivel_nao_escreve_nada(self):
+        self.world.add_close(D25)
+        self.world.market_closes[0]["instruments"][0]["held_shares"] = -1
+        with self.assertRaises(ValidationError):
+            self.generator(NOW).run_day()
+        self.assertEqual(self.tree(), {})
+
+
 class IdempotencyAndRecoveryTests(StandardWorldCase):
     def test_segunda_execucao_nao_altera_nada_nem_chama_a_rede(self):
         self.generator(NOW).run_day()
@@ -84,7 +134,7 @@ class IdempotencyAndRecoveryTests(StandardWorldCase):
         result = self.generator(NOW).run_day()
         self.assertEqual(result.days, [])
         self.assertEqual(self.tree(), before)
-        self.assertEqual(self.fake.calls, [])
+        self.assertEqual([path for _, path, _ in self.fake.calls], ["/rest/v1/market_closes"])
 
     def test_repetir_um_dia_ja_arquivado_nao_cria_um_snapshot_novo(self):
         self.generator(NOW).run_day()

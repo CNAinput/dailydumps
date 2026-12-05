@@ -59,7 +59,7 @@ Consequência para quem regista eventos (ver `docs/OPERATIONS.md`): a data a reg
 
 ## snapshots/AAAA-MM-DD.json
 
-Estado do mercado no fecho. Só existe em execuções diárias reais feitas com a base de dados ainda no estado do fecho (entre as 23:00 do dia e as 11:00 do dia seguinte), nunca em backfill: a história das shares detidas não é reconstituível.
+Estado do mercado no fecho. Vem da tabela `market_closes`, onde a base de dados grava o fecho sozinha entre as 23:02 do dia e as 11:00 do dia seguinte, por isso não depende da hora a que o arquivo corre. Se não houver registo, uma execução diária feita nesse intervalo lê o estado atual. Um dia arquivado sem snapshot é completado numa execução seguinte se o registo existir (a base de dados guarda 15 dias). O campo `origin` com o valor `reconstruction` só aparece quando o registo foi reconstruído depois, a partir das posições e do registo de compras e vendas do bot.
 
 | Campo | Significado |
 |-|-|
@@ -205,7 +205,7 @@ Regras validadas: cabeçalho exato; `event` e `asset_type` válidos; `factor` po
 | `generated_at` | instante em que o ficheiro do dia foi gerado |
 | `rows` | número de ticks do dia |
 | `sha256` | soma de controlo do ficheiro `prices/` do dia |
-| `source` | `daily` se o dia tem snapshot, `backfill` se foi arquivado depois do fecho sem snapshot |
+| `source` | `daily` se o dia tem snapshot, `backfill` se não tem |
 | `partial` | `true` se a retenção do bot pode ter apagado os primeiros ticks do dia |
 | `dividend_payouts` | só nos dias a partir de 2026-10-30: número de pagamentos de dividendos do dia, que estão em `dividend_payouts/`. É 0 nos dias sem pagamentos, que não têm ficheiro. Falta nos dias anteriores e nos dias gerados depois de o bot já ter apagado os pagamentos (14 dias) |
 | `regenerations[]` | só nos dias regenerados: `at`, `previous_generated_at`, `previous_sha256`, `previous_rows` |

@@ -22,7 +22,7 @@ export const dataset = {
     { name: "q", label: "Data", type: "text", placeholder: "ex.: 2026-10 ou 13/10" },
     {
       name: "origem", label: "Origem", type: "select",
-      options: [["", "Todas"], ["daily", "Arquivado no fecho"], ["backfill", "Arquivado depois do fecho"]],
+      options: [["", "Todas"], ["daily", "Com capitalização"], ["backfill", "Sem capitalização"]],
     },
     {
       name: "aviso", label: "Avisos", type: "select",

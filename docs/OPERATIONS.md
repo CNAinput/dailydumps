@@ -10,7 +10,7 @@ O workflow `dump` corre várias vezes por dia e cada execução faz o mesmo: cal
 |-|-|
 | cerca de 23:15 | primeira tentativa do dia: arquiva o dia que acabou de fechar, com snapshot |
 | 00:15 até 10:30 | repetições de cerca de 3 em 3 horas, só para o caso de a primeira ter falhado |
-| depois das 11:00 | um dia que só seja arquivado agora fica sem snapshot (`source` igual a `backfill`), porque o mercado já reabriu e as shares detidas já mudaram |
+| depois das 11:00 | um dia arquivado agora usa o fecho que a base de dados gravou (tabela `market_closes`) |
 
 O cron está em UTC e cobre o horário de verão e o de inverno (`17 22,23,1,4,7,9 * * *`, sem usar o minuto 00 para fugir ao congestionamento do GitHub). Algumas execuções caem antes do fecho e não fazem nada, e isso é intencional. O script decide sempre pelo relógio de Lisboa.
 
@@ -43,7 +43,7 @@ O `.env` local é ignorado pelo Git. O `.env.example` mostra o formato. A chave 
 
 ## Workflows
 
-- **`dump.yml`**: agendado e manual. Tem uma única concorrência (`dump`), que serializa as execuções sem cancelar nenhuma. As permissões são as mínimas necessárias: escrever o conteúdo, abrir issues e publicar no Pages. Tem duas entradas manuais: `backfill_from` (gera dias passados sem snapshots a partir dessa data) e `force_date` (regenera um dia já arquivado, o que fica registado no manifesto). Só publica a API estática quando houve alterações ou numa execução manual.
+- **`dump.yml`**: agendado e manual. Tem uma única concorrência (`dump`), que serializa as execuções sem cancelar nenhuma. As permissões são as mínimas necessárias: escrever o conteúdo, abrir issues e publicar no Pages. Tem duas entradas manuais: `backfill_from` (gera dias passados sem snapshots a partir dessa data) e `force_date` (regenera um dia já arquivado, o que fica registado no manifesto). Publica o site e a API estática em todas as execuções, para que uma publicação falhada seja recuperada pela execução seguinte. Antes de publicar espera 30 segundos, porque o artefacto demora a ficar visível. Se a publicação falhar, usa Run workflow e não "Re-run", que duplica o artefacto e volta a falhar.
 - **`verify-pr.yml`**: em cada pull request corre os testes, a verificação de integridade, o `sha256sum -c SHA256SUMS` e a guarda `guard`, que falha se o pull request tocar em `prices/`, `summary/`, `snapshots/`, `dividend_payouts/`, `daily/` ou nos ficheiros gerados da raiz (`manifest.json`, `SHA256SUMS`, `status.json`, `instruments.json`, `dividends.json`, `taxes.json`). Só o `events.csv`, a documentação, o código e os testes podem mudar por pull request.
 - **Versões das actions**: estão fixadas por tag de versão exata (`actions/checkout`, `actions/setup-python`, `actions/upload-pages-artifact` e `actions/deploy-pages`). Para maior rigor podem passar a SHA de commit: troca-se `@v7.0.1` pelo SHA de 40 caracteres do mesmo release, deixando a versão num comentário.
 
@@ -51,7 +51,7 @@ O `.env` local é ignorado pelo Git. O `.env.example` mostra o formato. A chave 
 
 O site vive na pasta `web/` e é publicado, com a API estática, pelo workflow `dump`. Usa só HTML, CSS e JavaScript puros: sem dependências, sem passo de compilação e sem recursos externos (uma política de segurança de conteúdo no `index.html` recusa tudo o que não venha do próprio domínio ou do `raw.githubusercontent.com`).
 
-**Republicar depois de alterar o `web/`.** O GitHub Pages só republica quando o `dump` corre, às horas agendadas ou à mão. Um commit que só mexa no `web/` não dispara nada. Depois de carregar os ficheiros, abre Actions, `dump`, Run workflow, sem preencher nenhuma entrada. Numa execução manual o site e a API são sempre gerados e publicados, mesmo que não haja nada novo para arquivar. O GitHub Pages guarda os ficheiros em cache até 10 minutos: os dados são pedidos com revalidação, mas o CSS e os scripts podem demorar a atualizar (Ctrl+F5 resolve).
+**Republicar depois de alterar o `web/`.** O GitHub Pages só republica quando o `dump` corre, às horas agendadas ou à mão. Um commit que só mexa no `web/` não dispara nada. Depois de carregar os ficheiros, abre Actions, `dump`, Run workflow, sem preencher nenhuma entrada. O site e a API são gerados e publicados em todas as execuções, mesmo que não haja nada novo para arquivar. O GitHub Pages guarda os ficheiros em cache até 10 minutos: os dados são pedidos com revalidação, mas o CSS e os scripts podem demorar a atualizar (Ctrl+F5 resolve).
 
 **Testar no computador.**
 
@@ -156,6 +156,10 @@ O bot regista cada pagamento de dividendos na tabela `dividend_payouts` (uma lin
 - **Um pagamento que o bot só faça depois de o `dump` do dia ter corrido** (esteve parado às 23:00 e pagou, por exemplo, às 23:40) não entra no ficheiro desse dia, e as execuções normais não dão por isso porque só olham para a frente. Acrescenta-se com `regenerate` (Actions, `dump`, `force_date` com a data), que fica registado em `regenerations`. Se o pagamento só chegar depois da meia-noite, pertence ao dia seguinte e não há nada a fazer.
 - **Reconstruir um pagamento à mão** (só se o registo falhou): inserir a linha em `dividend_payouts` com `origin` igual a `reconstruction`, com a soma dos `amount` igual a `total_paid`, e depois `regenerate` do dia. Convém conferir cada parcela com `pool` vezes `shares` a dividir por `total_shares`, arredondado a 2 casas.
 
+## Disparo às 23:05
+
+O Supabase (`pg_cron`, tarefa `dailydumps-dispatch`) dispara o `dump` às 23:05 de Lisboa através da API do GitHub. Precisa de um token pessoal "fine-grained", limitado a este repositório, com a permissão Actions em "Read and write", guardado no Vault do Supabase com o nome `dailydumps_github_token`. Sem o segredo a tarefa não faz nada e ficam só os agendamentos do GitHub. O token expira: quando isso acontecer, cria outro e substitui o valor no Vault. A resposta do GitHub fica na tabela `net._http_response` (204 é sucesso).
+
 ## Um dia sem ticks
 
 Se o bot esteve parado durante um dia inteiro, esse dia não existe na base de dados e o arquivo recusa-o (`dia sem nenhum tick`). Nada pode ser inventado, e o dia tem de ficar de fora do arquivo. Para o ultrapassar sem bloquear os dias seguintes:
@@ -173,7 +177,7 @@ O dia em falta fica visível no `dates.json`. O mesmo procedimento serve para qu
 ## Limites a conhecer
 
 - A retenção do bot é de 40 dias: um dia que o arquivo não consiga gerar durante 40 dias perde-se.
-- O arquivo não tem como reconstituir shares detidas passadas. Os dias arquivados depois do fecho (backfill) não têm snapshot nem capitalização.
-- Os agendamentos do GitHub podem atrasar. Por isso há repetições até às 10:30, e um dia que só seja gerado depois das 11:00 fica sem snapshot.
+- As shares detidas de um dia só existem se a base de dados tiver gravado o fecho (`market_closes`, 15 dias). Um arquivo parado mais de 15 dias fica sem a capitalização desses dias.
+- Os agendamentos do GitHub podem atrasar horas. Por isso a base de dados também dispara o `dump` às 23:05 (ver "Disparo às 23:05") e o atraso não faz perder a capitalização.
 - O ajuste de séries só trata splits. Reverse splits entram com um `factor` inferior a 1.
 - Os ticks que o site mostra vêm do `raw.githubusercontent.com`, que guarda em cache cerca de 5 minutos e pode limitar pedidos em excesso. Uma pesquisa de ticks carrega no máximo 60 dias, cerca de 80 KB cada.

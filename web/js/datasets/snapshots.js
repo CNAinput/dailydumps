@@ -94,7 +94,7 @@ export const dataset = {
     if (data.available === 0) {
       return (
         "Ainda não há dias arquivados com snapshot: só os dias gerados logo a seguir ao fecho (origem " +
-        "«daily») o têm, e os arquivados depois do fecho (backfill) não."
+        "«daily») o têm, e os dias sem registo do fecho (backfill) não."
       );
     }
     const days = new Set(rows.map((row) => row.date)).size;
