@@ -1,5 +1,5 @@
 // Um dia: resumo do fecho, instrumentos, eventos, capitalização no fecho e ticks.
-import { githubUrl, loadEvents, loadSnapshot, loadSummary, pricesPath } from "../api.js";
+import { githubUrl, loadEvents, loadPayouts, loadSnapshot, loadSummary, pricesPath } from "../api.js";
 import { loadCore } from "../core.js";
 import { externalLink, h, uniqueId } from "../dom.js";
 import {
@@ -10,6 +10,7 @@ import {
   CAP_NOTE, dayChips, dayHref, dayNotes, instrumentLink, kvList, summaryBlock, ticksPanel, typeChip,
 } from "../ui/blocks.js";
 import { dayTable } from "../ui/daytable.js";
+import { PAYOUT_NOTE, payoutBlock } from "../ui/payouts.js";
 import { fill } from "../ui/states.js";
 import { createTable } from "../ui/table.js";
 
@@ -134,6 +135,25 @@ function snapshotSection(core, ctx, date, day) {
   return [h("h2", null, "Capitalização no fecho"), host];
 }
 
+// Sem registo (dia anterior ao registo ou fora da retenção do bot), a secção não aparece.
+function payoutsSection(core, ctx, date, day) {
+  if (day.payouts === null) return null;
+  if (day.payouts === 0) {
+    return [h("h2", null, "Dividendos pagos"), h("p", { class: "muted" }, "Não houve pagamentos de dividendos neste dia.")];
+  }
+  const host = h("div");
+  fill(host, {
+    signal: ctx.signal,
+    load: () => loadPayouts(date, ctx.signal),
+    loading: "A carregar os pagamentos de dividendos...",
+    render: (content) => [
+      h("p", { class: "muted" }, PAYOUT_NOTE),
+      content.payouts.map((payout) => payoutBlock(payout, core.catalog, date)),
+    ],
+  });
+  return [h("h2", null, "Dividendos pagos"), host];
+}
+
 function hoursOf(date) {
   return (lisbonMidnightMs(addDays(date, 1)) - lisbonMidnightMs(date)) / 3600000;
 }
@@ -179,6 +199,8 @@ function view(core, ctx, heading) {
   );
   const snapshot = snapshotSection(core, ctx, date, day);
   if (snapshot) parts.push(...snapshot);
+  const payouts = payoutsSection(core, ctx, date, day);
+  if (payouts) parts.push(...payouts);
   parts.push(eventsSection(core, ctx, date));
   parts.push(
     h("h2", null, "Ticks e ficheiros"),
@@ -188,6 +210,7 @@ function view(core, ctx, heading) {
       null,
       h("li", null, h("a", { href: "summary/" + date + ".json" }, "Resumo do fecho (JSON)")),
       day.source === "daily" ? h("li", null, h("a", { href: "snapshots/" + date + ".json" }, "Snapshot (JSON)")) : null,
+      day.payouts > 0 ? h("li", null, h("a", { href: "dividend_payouts/" + date + ".json" }, "Pagamentos de dividendos (JSON)")) : null,
       h("li", null, externalLink(githubUrl(path), "Ficheiro de ticks no GitHub")),
     ),
   );

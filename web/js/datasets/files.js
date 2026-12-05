@@ -8,17 +8,19 @@ const KINDS = [
   ["ticks", "Ticks"],
   ["resumo", "Resumos"],
   ["snapshot", "Snapshots"],
+  ["pagamentos", "Pagamentos de dividendos"],
   ["ohlc", "OHLC"],
   ["geral", "Outros"],
 ];
 const KIND_LABELS = Object.fromEntries(KINDS);
 const SERVED_FILES = new Set(["manifest.json", "status.json", "dividends.json", "taxes.json", "events.csv"]);
-const SERVED_FOLDERS = ["daily/", "summary/", "snapshots/"];
+const SERVED_FOLDERS = ["daily/", "summary/", "snapshots/", "dividend_payouts/"];
 
 export function kindOf(path) {
   if (path.startsWith("prices/")) return "ticks";
   if (path.startsWith("summary/")) return "resumo";
   if (path.startsWith("snapshots/")) return "snapshot";
+  if (path.startsWith("dividend_payouts/")) return "pagamentos";
   if (path.startsWith("daily/")) return "ohlc";
   return "geral";
 }

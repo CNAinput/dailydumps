@@ -15,6 +15,9 @@ export const TIMEZONE = "Europe/Lisbon";
 export const OPEN_HOUR = 11;
 export const CLOSE_HOUR = 23;
 
+// Primeiro dia com pagamentos de dividendos registados.
+export const PAYOUTS_FIRST_DAY = "2026-10-30";
+
 export const PAGE_SIZE = 100;
 export const TICKS_MAX_DAYS = 60;
 export const SNAPSHOTS_MAX_DAYS = 366;

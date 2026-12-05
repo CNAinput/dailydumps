@@ -5,6 +5,7 @@ export const TABS = [
   { id: "eventos", label: "Eventos", description: "IPO, splits, emissões e retiradas de cotação registados no arquivo.", load: () => import("./events.js") },
   { id: "capitalizacao", label: "Capitalização", description: "Shares e capitalização no fecho, dia a dia, nos dias arquivados com snapshot.", load: () => import("./snapshots.js") },
   { id: "politicas", label: "Dividendos e impostos", description: "A política de dividendos de cada instrumento e os impostos em vigor.", load: () => import("./policies.js") },
+  { id: "pagamentos", label: "Pagamentos de dividendos", description: "Quanto cada tesouraria distribuiu, a média e quanto recebeu cada beneficiário, nos dias arquivados com pagamentos.", load: () => import("./payouts.js") },
   { id: "ficheiros", label: "Ficheiros", description: "Todos os ficheiros do arquivo, com a soma de controlo SHA-256 e ligações para os abrir.", load: () => import("./files.js") },
 ];
 

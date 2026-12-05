@@ -224,6 +224,7 @@ export const loadDividends = (signal) => getJson("dividends.json", signal);
 export const loadTaxes = (signal) => getJson("taxes.json", signal);
 export const loadSummary = (date, signal) => getJson("summary/" + date + ".json", signal);
 export const loadSnapshot = (date, signal) => getJson("snapshots/" + date + ".json", signal);
+export const loadPayouts = (date, signal) => getJson("dividend_payouts/" + date + ".json", signal);
 
 export function loadTicks(date, signal) {
   const path = pricesPath(date);

@@ -4,6 +4,8 @@ import { addDays, daysBetween, fmtInt, fmtNumber, median, normalizeText } from "
 
 export const TYPE_LABELS = { company: "Empresa", asset: "Ativo", index: "Índice" };
 export const TYPE_OPTIONS = [["company", "Empresa"], ["asset", "Ativo"], ["index", "Índice"]];
+export const PAYEE_LABELS = { pessoal: "Pessoal", empresa: "Empresa", estado: "Estado" };
+export const PAYEE_OPTIONS = [["pessoal", "Pessoal"], ["empresa", "Empresa"], ["estado", "Estado"]];
 export const EVENT_LABELS = { ipo: "IPO", split: "Split", issuance: "Emissão", delisting: "Retirada de cotação" };
 export const EVENT_LETTERS = { ipo: "I", split: "S", issuance: "E", delisting: "R" };
 
@@ -84,6 +86,8 @@ export function buildDays(datesJson, manifest) {
       rows: entry.rows,
       generatedAt: extra.generated_at || null,
       sha256: extra.sha256 || null,
+      // Número de pagamentos de dividendos; null nos dias sem registo.
+      payouts: Number.isInteger(extra.dividend_payouts) ? extra.dividend_payouts : null,
       regenerations: Array.isArray(extra.regenerations) ? extra.regenerations : [],
     };
   });
