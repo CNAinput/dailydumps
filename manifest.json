@@ -563,7 +563,7 @@
       "generated_at": "2026-12-03T21:34:22Z",
       "rows": 1828,
       "sha256": "92794160f7734f192f06b1d29ea445bf2fea94d42f5e8c0d6992fabefc4b31ba",
-      "source": "backfill",
+      "source": "daily",
       "partial": false,
       "dividend_payouts": 1
     },
@@ -571,7 +571,7 @@
       "generated_at": "2026-12-04T11:04:21Z",
       "rows": 1817,
       "sha256": "f15b80d8e5aced8bb52d7ac9b6bbc14f4240626ff0d9ac55c861f8a7a94da0cd",
-      "source": "backfill",
+      "source": "daily",
       "partial": false,
       "dividend_payouts": 0
     },
