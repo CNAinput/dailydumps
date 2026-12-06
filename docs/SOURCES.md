@@ -16,7 +16,7 @@ Este documento regista o que o arquivo lê da base de dados e como o acesso foi 
 
 | Tabela | Colunas lidas | Tipos na base de dados |
 |-|-|-|
-| `price_history` | `code`, `asset_type`, `price`, `timestamp`, `guild_id` (ordenação extra por `id`) | text, text (`company` ou `asset`), double precision, timestamptz, bigint |
+| `price_history` | `code`, `asset_type`, `price`, `timestamp`, `guild_id` (ordenação extra por `id`) | text, text (`company` ou `asset`; as classes de ações vêm como `asset` e o arquivo converte-as em `class`), double precision, timestamptz, bigint |
 | `companies` | `code`, `name`, `current_price`, `shares_total`, `creation_date` | text, text, double precision, integer, timestamptz |
 | `assets` | `code`, `name`, `current_price`, `shares_total`, `is_index`, `is_share_class`, `owner_company_code`, `creation_date` | text, text, double precision, integer, boolean, boolean, text, timestamptz |
 | `dividends` | `code`, `asset_type`, `percentage`, `distribution_days`, `next_distribution`, `last_distribution` | text, text, double precision, integer, timestamptz, timestamptz |

@@ -57,6 +57,10 @@ jobs:
       - name: Testes
         run: python -m unittest discover -s tests -t .
 
+      # Ativos marcados como classes de ações passam a class em todo o histórico.
+      - name: Converter as classes de ações
+        run: python -m cnadump retype
+
       - name: Gerar os dados
         env:
           BACKFILL_FROM: ${{ inputs.backfill_from }}

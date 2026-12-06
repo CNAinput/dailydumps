@@ -86,11 +86,19 @@ def _csv_line(values):
     return buffer.getvalue()
 
 
+def _owner_label(item):
+    """Empresa a que a classe ou o ativo pertence, ou None."""
+    if item is None or item.get("asset_type") == "company" or not item.get("owner_company_code"):
+        return None
+    return f"de {item['owner_company_code']}"
+
+
 def suggestion(change):
     """Linha sugerida para o events.csv. É só um ponto de partida: o dono confirma tudo."""
     day = change.date_to.isoformat()
     if change.kind == "appeared":
-        return _csv_line([day, change.code, change.asset_type, "ipo", "", "", change.after["shares_total"], "", ""])
+        note = f"IPO da classe de ações de {change.after['owner_company_code']}." if change.asset_type == "class" and change.after.get("owner_company_code") else ""
+        return _csv_line([day, change.code, change.asset_type, "ipo", "", "", change.after["shares_total"], "", note])
     if change.kind == "disappeared":
         return _csv_line([day, change.code, change.asset_type, "delisting", "", change.before["shares_total"], "", "", ""])
     before, after = int(change.before["shares_total"]), int(change.after["shares_total"])
@@ -103,7 +111,8 @@ def suggestion(change):
 
 
 def _describe(change):
-    name = f"`{change.code}` ({change.asset_type})"
+    label = _owner_label(change.after or change.before)
+    name = f"`{change.code}` ({change.asset_type}, {label})" if label else f"`{change.code}` ({change.asset_type})"
     if change.kind == "appeared":
         return f"- {name}: apareceu, com `shares_total` {change.after['shares_total']}."
     if change.kind == "disappeared":

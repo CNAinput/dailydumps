@@ -7,7 +7,7 @@ export async function render(ctx) {
   const host = h("div");
   ctx.main.append(
     h("h1", null, "Instrumentos"),
-    h("p", { class: "lead" }, "Todos os instrumentos que alguma vez tiveram preços no arquivo: empresas, ativos e índices."),
+    h("p", { class: "lead" }, "Todos os instrumentos que alguma vez tiveram preços no arquivo: empresas, ativos, classes de ações e índices."),
     host,
   );
   const module = await import("../datasets/instruments.js");

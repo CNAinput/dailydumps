@@ -287,6 +287,17 @@ class PagesTests(ArchivedCase):
         self.assertTrue(index["is_index"])
         self.assertEqual(index["events"], [])
 
+    def test_a_api_distingue_os_tres_tipos(self):
+        path = self.root / "instruments.json"
+        registry = json.loads(path.read_text(encoding="utf-8"))
+        for item in registry["instruments"]:
+            if item["code"] == "ACSCP":
+                item["asset_type"] = "class"
+        path.write_text(json.dumps(registry), encoding="utf-8")
+        out, _ = self.build()
+        listed = {i["code"]: i["asset_type"] for i in json.loads((out / "instruments.json").read_text(encoding="utf-8"))["instruments"]}
+        self.assertEqual((listed["ACSCP"], listed["NEWTE"]), ("class", "company"))
+
     def test_sem_registo_de_instrumentos_usa_so_o_ohlc(self):
         shutil.rmtree(self.root)
         self.root.mkdir()

@@ -27,6 +27,14 @@ def snapshot(day, *items):
     return build_snapshot(day, stamp, instruments, {})
 
 
+def snapshot_with(day, code, asset_type, **fields):
+    """Instantâneo com um só instrumento, para classes e ativos de uma empresa."""
+    inst = Instrument(code, code, asset_type, False, fields.get("owner"), Decimal("1"), 100, None,
+                      is_share_class=fields.get("share_class", False))
+    stamp = datetime(day.year, day.month, day.day, 22, 17, tzinfo=timezone.utc)
+    return build_snapshot(day, stamp, [inst], {})
+
+
 class PendingCase(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -188,6 +196,35 @@ class IssueTests(PendingCase):
         issue = issue_for("2026-10-13", diff_snapshots(a, b))
         self.assertIn("`A`", issue.body)
         self.assertIn("`B`", issue.body)
+
+
+class ClassTests(unittest.TestCase):
+    def issue(self, **fields):
+        a = snapshot(D12)
+        b = snapshot_with(D13, "NTENV", fields.pop("kind", "asset"), **fields)
+        return issue_for("2026-10-13", diff_snapshots(a, b)).body
+
+    def test_classe_aparece_como_classe_da_empresa(self):
+        body = self.issue(kind="class", owner="NEWTE", share_class=True)
+        self.assertIn("`NTENV` (class, de NEWTE): apareceu", body)
+        self.assertIn("2026-10-13,NTENV,class,ipo,,,100,,IPO da classe de ações de NEWTE.", body)
+
+    def test_ativo_aparece_com_a_empresa_e_sem_nota(self):
+        body = self.issue(owner="CREFA")
+        self.assertIn("`NTENV` (asset, de CREFA): apareceu", body)
+        self.assertIn("2026-10-13,NTENV,asset,ipo,,,100,,\n", body)
+
+    def test_empresa_nao_leva_etiqueta(self):
+        a = snapshot(D12)
+        b = snapshot_with(D13, "XBLAW", "company")
+        self.assertIn("`XBLAW` (company): apareceu", issue_for("2026-10-13", diff_snapshots(a, b)).body)
+
+    def test_a_linha_da_classe_e_valida(self):
+        a = snapshot(D12)
+        b = snapshot_with(D13, "NTENV", "class", owner="NEWTE", share_class=True)
+        line = suggestion(diff_snapshots(a, b)[0])
+        (event,), errors = ev.parse_events((HEADER + line + "\n").encode("utf-8"))
+        self.assertEqual((errors, event.event, event.asset_type), ([], "ipo", "class"))
 
 
 class FakeGh:

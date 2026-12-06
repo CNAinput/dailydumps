@@ -8,7 +8,7 @@ Este documento descreve cada ficheiro do arquivo, os formatos e as regras com qu
 - **Mercado**: aberto todos os dias das 11:00 às 23:00 de Lisboa. Fechado, os preços ficam congelados. Podem aparecer ticks alguns segundos depois das 23:00, e entram no dia a que pertencem.
 - **Instante** (`ts_utc`, `snapshot_at`, `generated_at`): UTC, sempre com o sufixo `Z`. Os ticks têm sempre 6 dígitos de fração (`2026-10-26T11:00:07.170863Z`) e os instantes de execução têm segundos (`2026-10-27T23:17:00Z`). O texto ordena como o tempo.
 - **Números**: os preços são lidos como decimais exatos e escritos tal como estão na base de dados (`64.4`, não `64.40`). No JSON são números e nunca texto.
-- **Tipo de instrumento** (`asset_type`): `company` (empresa) ou `asset` (ativo). Um ativo pertence a uma empresa (`owner_company_code`). Os índices são ativos com `is_index` verdadeiro. As classes de ações são ativos com `is_share_class` verdadeiro, e a sua capitalização conta na empresa. O par `(code, asset_type)` identifica um instrumento, porque os códigos de uma empresa e de um ativo podem coincidir. Os códigos podem ter caracteres como `&` (por exemplo `P&P10`).
+- **Tipo de instrumento** (`asset_type`): `company` (empresa), `class` (classe de ações) ou `asset` (ativo). Uma classe e um ativo pertencem a uma empresa (`owner_company_code`) e a capitalização de uma classe conta na empresa. Os índices são ativos com `is_index` verdadeiro. Os três valores valem em todos os ficheiros e no `events.csv`. A base de dados só conhece `company` e `asset` (uma classe é uma linha de `assets` com `is_share_class`), por isso o arquivo faz a conversão ao ler. O site mostra os três como «Empresa», «Classe» e «Ativo». O par `(code, asset_type)` identifica um instrumento, porque os códigos de uma empresa e de um ativo podem coincidir. Os códigos podem ter caracteres como `&` (por exemplo `P&P10`).
 - **Ficheiros**: UTF-8 sem BOM, fim de linha LF, CSV separado por vírgulas com aspas só quando necessário, JSON com indentação de 2 espaços. O `.gitattributes` impede que o Git converta os fins de linha, o que alteraria os `sha256`.
 - **Privacidade**: nunca se exportam identificadores de contas nem de utilizadores. O comando `verify` rejeita chaves cujo nome sugira contas, utilizadores ou Discord. A única exceção são os nomes públicos dos beneficiários de dividendos (ver [dividend_payouts](#dividend_payoutsaaaa-mm-ddjson)), que nunca são identificadores.
 - **Moeda**: coins (¢), da economia virtual da CNA.
@@ -21,7 +21,7 @@ Todos os ticks do dia, uma linha por tick, tal como na base de dados (`price_his
 |-|-|
 | `ts_utc` | instante do tick, em UTC |
 | `code` | código do instrumento |
-| `asset_type` | `company` ou `asset` |
+| `asset_type` | `company`, `class` ou `asset` |
 | `price` | preço do instrumento nesse instante |
 
 Ordenado por `ts_utc`, `code` e `asset_type`. Os índices `P&P10` e `PPA10` gravam um ponto por minuto com o mercado aberto. As empresas e os ativos gravam um ponto a cada 30 minutos, mais um por cada operação que mova o preço.
@@ -66,7 +66,7 @@ Estado do mercado no fecho. Vem da tabela `market_closes`, onde a base de dados 
 | `schema_version`, `date`, `snapshot_at` | versão do esquema, dia e instante do instantâneo |
 | `instruments[]` | um objeto por instrumento, ordenado por `code` e `asset_type` |
 
-Cada instrumento tem `code`, `name`, `asset_type`, `is_index`, `is_share_class` (ausente nos instantâneos anteriores às classes de ações), `owner_company_code` (`null` nas empresas), `price` (o preço atual no fecho), `shares_total` (shares autorizadas), `shares_in_circulation` (shares detidas, a soma das posições de todas as contas) e `market_cap`.
+Cada instrumento tem `code`, `name`, `asset_type`, `is_index`, `is_share_class` (ausente nos instantâneos anteriores às classes de ações; o `asset_type` já diz se é uma classe), `owner_company_code` (`null` nas empresas), `price` (o preço atual no fecho), `shares_total` (shares autorizadas), `shares_in_circulation` (shares detidas, a soma das posições de todas as contas) e `market_cap`.
 
 A **capitalização** é `price` vezes `shares_in_circulation`, arredondada a 2 casas, e nunca `price` vezes `shares_total`. As shares autorizadas e ainda não detidas não valem nada no mercado. Para os índices, `market_cap` é o valor das unidades do índice detidas por investidores e não entra em nenhum total de mercado.
 
@@ -247,7 +247,7 @@ Os endereços da API não dependem do site: `build-pages` nunca deixa o `web/` o
 | `latest.json` | último dia arquivado, ficheiros do dia (incluindo `dividend_payouts`, ou `null` se não houve pagamentos) e resumo do fecho |
 | `dates.json` | todos os dias arquivados, com `source`, `partial` e `rows` |
 | `instruments.json` | instrumentos com `code`, `asset_type`, `name` e `slug` |
-| `instruments/{slug}.json` | metadados, série diária (`daily` e `daily_adjusted`) e `events` de um instrumento |
+| `instruments/{slug}.json` | metadados (incluindo `is_index`), série diária (`daily` e `daily_adjusted`) e `events` de um instrumento |
 | `badge.json` | estado no formato endpoint do shields.io (`schemaVersion`, `label`, `message`, `color`) |
 | `api.html` | página que descreve a API e liga ao site |
 

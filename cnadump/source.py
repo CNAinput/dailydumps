@@ -19,6 +19,11 @@ CLOSE_COLUMNS = "day,snapshot_at,origin,instruments"
 CLOSE_RETENTION_DAYS = 15
 
 
+def db_type(asset_type, code, class_codes):
+    """Tipo do arquivo para um tipo da base de dados: um ativo marcado como classe passa a class."""
+    return "class" if asset_type == "asset" and code in class_codes else asset_type
+
+
 def _instrument(row, asset_type):
     try:
         price = to_decimal(row["current_price"])
@@ -47,6 +52,16 @@ def _stamp(value):
 class Source:
     def __init__(self, client):
         self.client = client
+        self._assets = None
+
+    def _asset_rows(self):
+        if self._assets is None:
+            self._assets = self.client.select("assets", [("select", ASSET_COLUMNS), ("order", "code.asc")])
+        return self._assets
+
+    def class_codes(self):
+        """Códigos dos ativos que são classes de ações."""
+        return {str(r["code"]) for r in self._asset_rows() if r.get("is_share_class")}
 
     def first_day(self):
         """Primeiro dia civil de Lisboa com ticks, ou None se a tabela estiver vazia."""
@@ -66,22 +81,24 @@ class Source:
             ("timestamp", f"lt.{format_utc_seconds(end)}"),
             ("order", "timestamp.asc,id.asc"),
         ]
-        return self.client.select("price_history", params)
+        classes = self.class_codes()
+        return [dict(r, asset_type=db_type(r.get("asset_type"), r.get("code"), classes)) for r in self.client.select("price_history", params)]
 
     def instruments(self):
         companies = self.client.select("companies", [("select", COMPANY_COLUMNS), ("order", "code.asc")])
-        assets = self.client.select("assets", [("select", ASSET_COLUMNS), ("order", "code.asc")])
-        return [_instrument(r, "company") for r in companies] + [_instrument(r, "asset") for r in assets]
+        assets = [_instrument(r, "class" if r.get("is_share_class") else "asset") for r in self._asset_rows()]
+        return [_instrument(r, "company") for r in companies] + assets
 
     def held_shares(self):
         """Shares detidas por instrumento. Os que não aparecem têm zero."""
-        held = {}
+        held, classes = {}, self.class_codes()
         for row in self.client.rpc("rpc_get_market_aggregates"):
             try:
                 shares = int(row["held_shares"])
                 if shares < 0:
                     raise ValueError("shares negativas")
-                held[(str(row["code"]), str(row["asset_type"]))] = shares
+                code = str(row["code"])
+                held[(code, db_type(str(row["asset_type"]), code, classes))] = shares
             except (KeyError, ValueError, TypeError) as exc:
                 raise ValidationError(f"Agregado de shares ilegível: {exc}") from exc
         return held
@@ -97,7 +114,8 @@ class Source:
                 for item in row["instruments"]:
                     if item["asset_type"] not in ASSET_TYPES:
                         raise ValueError("tipo desconhecido")
-                    inst = _instrument(item, item["asset_type"])
+                    kind = "class" if item["asset_type"] == "asset" and item.get("is_share_class") else item["asset_type"]
+                    inst = _instrument(item, kind)
                     instruments.append(inst)
                     held[inst.key] = int(item["held_shares"])
                     if held[inst.key] < 0:
@@ -111,12 +129,12 @@ class Source:
 
     def dividend_policies(self):
         rows = self.client.select("dividends", [("select", DIVIDEND_COLUMNS), ("order", "code.asc,asset_type.asc")])
-        policies = []
+        policies, classes = [], self.class_codes()
         try:
             for row in rows:
                 policies.append({
                     "code": str(row["code"]),
-                    "asset_type": str(row["asset_type"]),
+                    "asset_type": db_type(str(row["asset_type"]), str(row["code"]), classes),
                     "percentage": to_decimal(row["percentage"]),
                     "distribution_days": int(row["distribution_days"]),
                     "next_distribution": _stamp(row.get("next_distribution")),
@@ -134,7 +152,8 @@ class Source:
             ("paid_at", f"lt.{format_utc_seconds(end)}"),
             ("order", "paid_at.asc,id.asc"),
         ]
-        return self.client.select("dividend_payouts", params)
+        classes = self.class_codes()
+        return [dict(r, asset_type=db_type(r.get("asset_type"), r.get("code"), classes)) for r in self.client.select("dividend_payouts", params)]
 
     def taxes(self):
         rows = self.client.select("server_taxes", [("select", TAX_COLUMNS)])

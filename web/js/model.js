@@ -2,8 +2,8 @@
 import { LOW_TICKS_MIN_DAYS, LOW_TICKS_RATIO } from "./config.js";
 import { addDays, daysBetween, fmtInt, fmtNumber, median, normalizeText } from "./format.js";
 
-export const TYPE_LABELS = { company: "Empresa", asset: "Ativo", index: "Índice" };
-export const TYPE_OPTIONS = [["company", "Empresa"], ["asset", "Ativo"], ["index", "Índice"]];
+export const TYPE_LABELS = { company: "Empresa", asset: "Ativo", class: "Classe", index: "Índice" };
+export const TYPE_OPTIONS = [["company", "Empresa"], ["asset", "Ativo"], ["class", "Classe"], ["index", "Índice"]];
 export const PAYEE_LABELS = { pessoal: "Pessoal", empresa: "Empresa", estado: "Estado" };
 export const PAYEE_OPTIONS = [["pessoal", "Pessoal"], ["empresa", "Empresa"], ["estado", "Estado"]];
 export const EVENT_LABELS = { ipo: "IPO", split: "Split", issuance: "Emissão", delisting: "Retirada de cotação" };
@@ -40,7 +40,7 @@ export function indexCodesFrom(latest) {
 
 export function buildCatalog(list, indexCodes) {
   const items = list.instruments.map((entry) =>
-    makeInstrument(entry.code, entry.asset_type, entry.slug, entry.name, indexCodes));
+    makeInstrument(entry.code, entry.asset_type, entry.slug, entry.name, indexCodes, undefined));
   return {
     items,
     indexCodes,
@@ -53,7 +53,7 @@ export function lookup(catalog, code, assetType) {
   return catalog.byKey.get(keyOf(code, assetType)) || makeInstrument(code, assetType, null, null, catalog.indexCodes);
 }
 
-// O snapshot sabe se o instrumento é um índice e o nome; o slug vem do catálogo.
+// O snapshot sabe se é índice e o nome; o slug vem do catálogo.
 export function instrumentFromSnapshot(entry, catalog) {
   const known = catalog.byKey.get(keyOf(entry.code, entry.asset_type));
   return makeInstrument(

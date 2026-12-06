@@ -87,6 +87,7 @@ No Windows o interpretador do ambiente é `.venv\Scripts\python.exe`. Os comando
 | `python -m cnadump backfill [AAAA-MM-DD]` | gera dias passados sem snapshots, desde a data indicada ou o primeiro dia disponível |
 | `python -m cnadump regenerate AAAA-MM-DD` | substitui o ficheiro de um dia já arquivado e regista-o no manifesto |
 | `python -m cnadump adjust` | regenera `daily/ohlc_adjusted.csv` a partir do `events.csv` |
+| `python -m cnadump retype` | passa para `class` todo o histórico dos ativos que são classes de ações (o `dump` corre-o antes de gerar; não faz nada se já estiver feito) |
 | `python -m cnadump verify` | verifica a integridade do repositório |
 | `python -m cnadump pending` | mostra os eventos estruturais por registar (`pending open` abre as issues com o `gh`) |
 | `python -m cnadump build-pages [pasta]` | gera o site (`web/`) e a API estática (por omissão em `_site/`) |
@@ -124,7 +125,7 @@ Qualquer erro duro termina com o código 2 e uma mensagem em português, e **nã
 
 ## Registar um evento estrutural
 
-Os IPO, splits, emissões e retiradas de cotação registam-se à mão em `events.csv`, por pull request. O workflow nunca escreve neste ficheiro.
+Os IPO, splits, emissões e retiradas de cotação registam-se à mão em `events.csv`, por pull request. O `asset_type` é `company`, `class` (classe de ações) ou `asset`: um evento com o tipo errado não ajusta nada, e o `verify` avisa quando um evento não tem série nos preços. O workflow nunca escreve neste ficheiro.
 
 1. Quando o instantâneo de um dia difere do anterior (`shares_total` mudou, ou um código apareceu ou desapareceu) e o `events.csv` ainda não cobre a alteração, o workflow abre uma issue com o título `Eventos por registar em events.csv (AAAA-MM-DD)`. O título é estável, por isso a mesma situação nunca abre duas issues, mesmo depois de a issue ser fechada. O corpo traz as linhas sugeridas.
 2. Abre um pull request que acrescente a linha ao `events.csv`, com o `document_id` do despacho se existir. Os pull requests são verificados: o cabeçalho, os tipos, o factor e as contas das shares têm de estar certos.
@@ -135,7 +136,7 @@ Os IPO, splits, emissões e retiradas de cotação registam-se à mão em `event
 Exemplos (os números são os reais de 2026-10-11 e 2026-10-13):
 
 ```csv
-2026-10-11,P&PNV,asset,issuance,,250000,750000,83,Emissão de 500000 shares.
+2026-10-11,P&PNV,class,issuance,,250000,750000,83,Emissão de 500000 shares.
 2026-10-11,NEWTE,company,split,4,75000,300000,84,Split líquido 1 para 4.
 ```
 

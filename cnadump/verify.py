@@ -6,7 +6,7 @@ from decimal import Decimal
 
 from . import events as ev
 from .fmt import csv_bytes, json_bytes, read_csv
-from .model import Tick
+from .model import ASSET_TYPES, Tick
 from .ohlc import OHLC_HEADER, PRICES_HEADER, compute_ohlc
 from .payouts import build_payouts, covers, within_retention
 from .slugs import RESERVED, SLUG_RE
@@ -68,7 +68,7 @@ def _check_prices_file(repo, day, entry, errors):
     ticks, previous = [], None
     for number, row in enumerate(rows, start=2):
         try:
-            if len(row) != 4 or row[2] not in ("company", "asset"):
+            if len(row) != 4 or row[2] not in ASSET_TYPES:
                 raise ValueError("linha inválida")
             ts = parse_timestamp(row[0])
             price = Decimal(row[3])
@@ -185,6 +185,10 @@ def verify_repo(repo):
         errors += found
         events_ok = not found
     if events_ok and all_rows:
+        series = {(r[1], r[2]) for r in all_rows}
+        for event in events:
+            if event.key not in series:
+                warnings.append(f"events.csv: {event.date} {event.code} ({event.asset_type}) não tem série nos preços; tipo errado?")
         expected = csv_bytes(OHLC_HEADER, ev.adjust_ohlc(all_rows, events, ev.generation_times(manifest)))
         if repo.read(OHLC_ADJUSTED) != expected:
             warnings.append(f"{OHLC_ADJUSTED}: desatualizado em relação ao events.csv; o workflow regenera-o")

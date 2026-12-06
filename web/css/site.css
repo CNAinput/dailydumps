@@ -385,7 +385,8 @@ code,
   white-space: nowrap;
 }
 
-.chip-index {
+.chip-index,
+.chip-class {
   background: var(--accent-soft);
   color: var(--accent-text);
 }

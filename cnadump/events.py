@@ -48,7 +48,7 @@ def _parse_row(row):
     if not code or code != code.strip():
         raise ValueError("code vazio ou com espaços nas pontas")
     if asset_type not in ASSET_TYPES:
-        raise ValueError(f"asset_type tem de ser company ou asset, não {asset_type!r}")
+        raise ValueError(f"asset_type tem de ser company, class ou asset, não {asset_type!r}")
     if kind not in EVENT_TYPES:
         raise ValueError(f"event tem de ser um de {', '.join(EVENT_TYPES)}, não {kind!r}")
     factor = None

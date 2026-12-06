@@ -5,6 +5,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 
 from .fmt import quantize, to_decimal
+from .model import ASSET_TYPES
 from .store import SCHEMA_VERSION
 from .timeutil import format_utc_seconds, lisbon_date, parse_timestamp
 
@@ -12,7 +13,6 @@ from .timeutil import format_utc_seconds, lisbon_date, parse_timestamp
 FIRST_DAY = date(2026, 10, 30)
 # Dias que o bot guarda os pagamentos (igual no bot).
 RETENTION_DAYS = 14
-ASSET_TYPES = ("company", "asset")
 KINDS = ("pessoal", "empresa", "estado")
 ORIGINS = ("bot", "reconstruction")
 UNKNOWN = "Desconhecido"

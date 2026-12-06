@@ -14,6 +14,7 @@ from .health import ping
 from .pages import build_pages
 from .pending import open_pending_issues, pending_issues, run_gh
 from .pipeline import Generator, run_adjust
+from .retype import run_retype
 from .source import Source
 from .store import Repo
 from .timeutil import last_closed_day, parse_date, parse_timestamp
@@ -63,6 +64,7 @@ def build_parser():
     regen = sub.add_parser("regenerate", help="Substitui o ficheiro de um dia arquivado e regista-o no manifesto.")
     regen.add_argument("date", help="Data AAAA-MM-DD.")
     sub.add_parser("adjust", help="Regenera daily/ohlc_adjusted.csv a partir do events.csv.")
+    sub.add_parser("retype", help="Converte no histórico os ativos que são classes de ações para o tipo class.")
     sub.add_parser("verify", help="Verifica a integridade do repositório.")
     pending = sub.add_parser("pending", help="Mostra os eventos estruturais por registar.")
     pending.add_argument("action", nargs="?", choices=["open"], help="open: abre as issues com o gh.")
@@ -129,6 +131,12 @@ def cmd_adjust(args, ctx):
     return 0
 
 
+def cmd_retype(args, ctx):
+    classes = generator(ctx).source.class_codes()
+    run_retype(ctx.repo, classes, ctx.out)
+    return 0
+
+
 def cmd_verify(args, ctx):
     result = verify_repo(ctx.repo)
     for message in result.warnings:
@@ -175,7 +183,7 @@ def cmd_ping(args, ctx):
 
 COMMANDS = {
     "day": cmd_day, "backfill": cmd_backfill, "regenerate": cmd_regenerate, "adjust": cmd_adjust,
-    "verify": cmd_verify, "pending": cmd_pending, "build-pages": cmd_build_pages, "guard": cmd_guard,
+    "retype": cmd_retype, "verify": cmd_verify, "pending": cmd_pending, "build-pages": cmd_build_pages, "guard": cmd_guard,
     "ping": cmd_ping,
 }
 

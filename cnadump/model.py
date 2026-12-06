@@ -5,7 +5,8 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Optional
 
-ASSET_TYPES = ("company", "asset")
+# Empresa, classe de ações (ativo marcado como classe) e ativo. A base de dados só conhece company e asset.
+ASSET_TYPES = ("company", "class", "asset")
 
 
 @dataclass(frozen=True)
