@@ -20,7 +20,7 @@
   ],
   "biggest_riser": {
     "code": "20TNV",
-    "asset_type": "asset",
+    "asset_type": "class",
     "name": "2020T Classe Não Votante",
     "open": 2.06,
     "close": 2.28,

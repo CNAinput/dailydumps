@@ -4,7 +4,7 @@
   "payouts": [
     {
       "code": "P&PNV",
-      "asset_type": "asset",
+      "asset_type": "class",
       "paid_at": "2026-12-02T23:00:27Z",
       "percentage": 50,
       "pool": 41685.47,

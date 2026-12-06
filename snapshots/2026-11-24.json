@@ -17,7 +17,7 @@
     {
       "code": "20TNV",
       "name": "2020T Classe Não Votante",
-      "asset_type": "asset",
+      "asset_type": "class",
       "is_index": false,
       "owner_company_code": "2020T",
       "price": 2.01,
@@ -138,7 +138,7 @@
     {
       "code": "P&PNV",
       "name": "P&P-ClasseNãoVotante",
-      "asset_type": "asset",
+      "asset_type": "class",
       "is_index": false,
       "owner_company_code": "P&PEP",
       "price": 2.15,

@@ -127,7 +127,7 @@
     {
       "code": "P&PNV",
       "name": "P&P-ClasseNãoVotante",
-      "asset_type": "asset",
+      "asset_type": "class",
       "is_index": false,
       "owner_company_code": "P&PEP",
       "price": 1.39,

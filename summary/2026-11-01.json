@@ -28,7 +28,7 @@
   },
   "biggest_faller": {
     "code": "P&PNV",
-    "asset_type": "asset",
+    "asset_type": "class",
     "name": "P&P-ClasseNãoVotante",
     "open": 1.1,
     "close": 0.98,

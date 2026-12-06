@@ -35,7 +35,7 @@
     },
     {
       "code": "NTENV",
-      "asset_type": "asset",
+      "asset_type": "class",
       "percentage": 50,
       "distribution_days": 14,
       "next_distribution": "2026-12-15T23:00:00.000000Z",
@@ -43,7 +43,7 @@
     },
     {
       "code": "P&PNV",
-      "asset_type": "asset",
+      "asset_type": "class",
       "percentage": 50,
       "distribution_days": 3,
       "next_distribution": "2026-12-08T23:00:00.000000Z",

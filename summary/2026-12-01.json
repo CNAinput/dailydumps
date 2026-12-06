@@ -20,7 +20,7 @@
   ],
   "biggest_riser": {
     "code": "ACCNV",
-    "asset_type": "asset",
+    "asset_type": "class",
     "name": "AtivosDoChipClasseNaoVotante",
     "open": 0.93,
     "close": 1.23,
