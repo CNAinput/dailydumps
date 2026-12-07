@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "market_cap_available": true,
+  "indices": [
+    {
+      "code": "P&P10",
+      "name": "Índice P&P10",
+      "open": 204.38,
+      "close": 212.23,
+      "change_pct": 3.84
+    },
+    {
+      "code": "PPA10",
+      "name": "Índice P&P Ativos 10",
+      "open": 1012.57,
+      "close": 1105.21,
+      "change_pct": 9.15
+    }
+  ],
+  "biggest_riser": {
+    "code": "20TNV",
+    "asset_type": "class",
+    "name": "2020T Classe Não Votante",
+    "open": 2.33,
+    "close": 2.59,
+    "change_pct": 11.16
+  },
+  "biggest_faller": {
+    "code": "ACSCP",
+    "asset_type": "asset",
+    "name": "Sporting",
+    "open": 0.42,
+    "close": 0.37,
+    "change_pct": -11.9
+  },
+  "calm_day": false,
+  "top_market_cap": [
+    {
+      "rank": 1,
+      "code": "NEWTE",
+      "name": "NovaTecnologia,S.A.",
+      "market_cap": 4605122.5
+    },
+    {
+      "rank": 2,
+      "code": "2020T",
+      "name": "2020investimentos",
+      "market_cap": 3874826.37
+    },
+    {
+      "rank": 3,
+      "code": "P&PEP",
+      "name": "Padrões&Pobres,E.P.",
+      "market_cap": 1346844.6
+    }
+  ],
+  "total_market_cap": 12208327.02,
+  "companies_count": 7
+}
