@@ -247,7 +247,7 @@ Os endereços da API não dependem do site: `build-pages` nunca deixa o `web/` o
 | `latest.json` | último dia arquivado, ficheiros do dia (incluindo `dividend_payouts`, ou `null` se não houve pagamentos) e resumo do fecho |
 | `dates.json` | todos os dias arquivados, com `source`, `partial` e `rows` |
 | `instruments.json` | instrumentos com `code`, `asset_type`, `name` e `slug` |
-| `instruments/{slug}.json` | metadados (incluindo `is_index`), série diária (`daily` e `daily_adjusted`) e `events` de um instrumento |
+| `instruments/{slug}.json` | metadados (incluindo `is_index`), série diária (`daily` e `daily_adjusted`), capitalização no fecho (`daily_cap`: `date`, `market_cap` e `classes_market_cap`, só nos dias com snapshot; nas empresas o `market_cap` inclui as classes) e `events` de um instrumento |
 | `badge.json` | estado no formato endpoint do shields.io (`schemaVersion`, `label`, `message`, `color`) |
 | `api.html` | página que descreve a API e liga ao site |
 

@@ -929,6 +929,44 @@ td .hash {
   min-height: 2rem;
 }
 
+/* Interruptor: os rádios ficam escondidos mas focáveis. */
+.segmented.switch {
+  display: flex;
+  width: fit-content;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.switch label {
+  position: relative;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.switch span {
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.switch input:checked + span {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.switch input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 @media (max-width: 40rem) {
   h1 {
     font-size: 1.4rem;

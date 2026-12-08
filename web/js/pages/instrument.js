@@ -33,6 +33,16 @@ function describeDay(row) {
   );
 }
 
+// Valores curtos no eixo: 3,5 M.
+const compact = new Intl.NumberFormat("pt-PT", { notation: "compact", maximumFractionDigits: 2 });
+
+function describeCap(row) {
+  return (
+    fmtDate(row.date) + ": capitalização " + fmtCoins(row.market_cap) +
+    (row.classes_market_cap > 0 ? " (das quais " + fmtCoins(row.classes_market_cap) + " em classes)" : "")
+  );
+}
+
 function eventItem(event) {
   return h(
     "li",
@@ -67,7 +77,7 @@ function dividendSection(ctx, instrument) {
   return [h("h2", null, "Dividendos"), host];
 }
 
-function capitalSection(core, ctx, instrument) {
+function capitalSection(core, ctx, instrument, caps) {
   const lastDaily = [...core.days].reverse().find((day) => day.source === "daily");
   const host = h("div");
   if (!lastDaily) {
@@ -83,14 +93,17 @@ function capitalSection(core, ctx, instrument) {
     render: (snapshot) => {
       const entry = snapshot.instruments.find((item) => item.code === instrument.code && item.asset_type === instrument.assetType);
       if (!entry) return h("p", { class: "muted" }, "Este instrumento não consta do snapshot de " + fmtDate(lastDaily.date) + ".");
+      const facts = [
+        ["Preço", fmtCoins(entry.price)],
+        ["Shares autorizadas", fmtInt(entry.shares_total)],
+        ["Shares em circulação", fmtInt(entry.shares_in_circulation)],
+        ["Capitalização", fmtCoins(entry.market_cap)],
+      ];
+      const total = caps.find((row) => row.date === lastDaily.date);
+      if (total && total.classes_market_cap > 0) facts.push(["Capitalização com as classes", fmtCoins(total.market_cap)]);
       return [
         h("p", { class: "muted" }, "No fecho de " + fmtDate(lastDaily.date) + ". " + CAP_NOTE),
-        kvList([
-          ["Preço", fmtCoins(entry.price)],
-          ["Shares autorizadas", fmtInt(entry.shares_total)],
-          ["Shares em circulação", fmtInt(entry.shares_in_circulation)],
-          ["Capitalização", fmtCoins(entry.market_cap)],
-        ]),
+        kvList(facts),
         h("p", null, h("a", { href: toHash(["pesquisa", "capitalizacao"], { q: instrument.code }) }, "Ver a história da capitalização")),
       ];
     },
@@ -115,6 +128,8 @@ function view({ core, data }, ctx, heading) {
   const differs = adjusted.some((row, index) => !raw[index] || row.close !== raw[index].close || row.open !== raw[index].open);
   const events = data.events.map((event) => eventFromJson(event, data.code, data.asset_type));
   let mode = differs ? "adjusted" : "raw";
+  let metric = "price";
+  const caps = data.daily_cap;
   const rowsFor = () => (mode === "adjusted" ? adjusted : raw);
 
   const last = raw.length > 0 ? raw[raw.length - 1] : null;
@@ -155,33 +170,53 @@ function view({ core, data }, ctx, heading) {
     ],
   });
 
+  const outsideNote = h("p", { class: "muted" });
+
   function refresh() {
-    const rows = rowsFor();
+    const cap = metric === "cap";
+    const rows = cap ? caps : rowsFor();
+    const from = rows.length > 0 ? rows[0].date : "";
+    const to = rows.length > 0 ? rows[rows.length - 1].date : "";
     if (chart) chart.destroy();
     chartHost.replaceChildren();
     chart = createLineChart({
-      points: rows.map((row) => ({ x: dayMs(row.date), y: row.close, row })),
+      points: rows.map((row) => ({ x: dayMs(row.date), y: cap ? row.market_cap : row.close, row })),
       kind: "day",
       height: 300,
       markers: events.map((event) => ({ x: dayMs(event.date), kind: event.event, title: fmtDate(event.date) + ": " + describeEvent(event) })),
       ariaLabel:
-        "Gráfico do fecho diário de " + instrument.title + (rows.length > 0 ? " de " + fmtDate(rows[0].date) + " a " + fmtDate(rows[rows.length - 1].date) : "") +
-        ". A tabela mais abaixo tem os mesmos valores.",
-      describePoint: (point) => describeDay(point.row),
-      emptyText: "Este instrumento não tem dias arquivados.",
+        "Gráfico " + (cap ? "da capitalização no fecho de " : "do fecho diário de ") + instrument.title +
+        (from ? " de " + fmtDate(from) + " a " + fmtDate(to) : "") +
+        (cap ? ". A pesquisa de capitalização, mais abaixo, tem os valores em tabela." : ". A tabela mais abaixo tem os mesmos valores."),
+      describePoint: (point) => (cap ? describeCap : describeDay)(point.row),
+      emptyText: cap ? "Ainda não há capitalização arquivada para este instrumento." : "Este instrumento não tem dias arquivados.",
+      formatTick: cap ? (value) => compact.format(value) : undefined,
     });
     chartHost.append(chart.el);
-    table.update(rows);
+    table.update(rowsFor());
+
+    const outside = events.filter((event) => from && (event.date < from || event.date > to)).length;
+    outsideNote.hidden = outside === 0;
+    outsideNote.textContent = outside + (outside === 1 ? " evento fica fora do período do gráfico e só aparece" : " eventos ficam fora do período do gráfico e só aparecem") + " na lista abaixo.";
+    priceNotes.hidden = cap;
+    capNotes.hidden = !cap;
   }
 
+  const radio = (name, value, label, checked, apply) =>
+    h("label", null, h("input", { type: "radio", name, value, checked, on: { change: () => { apply(value); refresh(); } } }), h("span", null, label));
+
+  const metricName = uniqueId("grandeza");
+  const metricOption = (value, label) => radio(metricName, value, label, metric === value, (chosen) => { metric = chosen; });
+  const metricSwitch = h(
+    "fieldset",
+    { class: "segmented switch" },
+    h("legend", { class: "sr-only" }, "O que o gráfico mostra"),
+    metricOption("price", "Preço"),
+    metricOption("cap", "Capitalização"),
+  );
+
   const toggleName = uniqueId("serie");
-  const option = (value, label) =>
-    h(
-      "label",
-      null,
-      h("input", { type: "radio", name: toggleName, value, checked: mode === value, on: { change: () => { mode = value; refresh(); } } }),
-      label,
-    );
+  const option = (value, label) => radio(toggleName, value, label, mode === value, (chosen) => { mode = chosen; });
   const series = differs
     ? [
         h("fieldset", { class: "segmented" }, h("legend", null, "Série"), option("adjusted", "Ajustada aos splits"), option("raw", "Bruta, como arquivada")),
@@ -189,21 +224,27 @@ function view({ core, data }, ctx, heading) {
       ]
     : [h("p", { class: "muted" }, "Sem splits que afetem os dias arquivados: a série bruta e a ajustada coincidem.")];
 
-  const outside = events.filter((event) => first && (event.date < first.date || event.date > last.date));
+  const priceNotes = h("div", null, series);
+  const capNotes = h(
+    "p",
+    { class: "muted" },
+    CAP_NOTE + " Só há pontos nos dias com registo do fecho." +
+      (caps.some((row) => row.classes_market_cap > 0) ? " Inclui as classes de ações da empresa." : ""),
+  );
   const parts = [
     kvList(facts),
     h("h2", null, "Fecho diário"),
-    ...series,
+    metricSwitch,
+    priceNotes,
+    capNotes,
     chartHost,
+    outsideNote,
   ];
-  if (outside.length > 0) {
-    parts.push(h("p", { class: "muted" }, outside.length + (outside.length === 1 ? " evento fica" : " eventos ficam") + " fora do período do gráfico e só aparece na lista abaixo."));
-  }
   parts.push(
     h("h2", null, "Eventos"),
     events.length > 0 ? h("ul", null, events.map(eventItem)) : h("p", { class: "muted" }, "Sem eventos registados para este instrumento."),
     ...dividendSection(ctx, instrument),
-    ...capitalSection(core, ctx, instrument),
+    ...capitalSection(core, ctx, instrument, caps),
     h("h2", null, "Dias"),
     table.el,
   );

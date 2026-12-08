@@ -63,7 +63,7 @@ export function timeTicks(min, max, kind, maxCount) {
 }
 
 // points: [{ x, y }] por ordem de x. markers: [{ x, kind, title }]. describePoint(ponto, índice) -> texto.
-export function createLineChart({ points, kind, markers = [], height = 300, ariaLabel, describePoint, emptyText }) {
+export function createLineChart({ points, kind, markers = [], height = 300, ariaLabel, describePoint, emptyText, formatTick = fmtNumber }) {
   const figure = h("figure", { class: "chart" });
   const count = points.length;
   if (count === 0) {
@@ -166,7 +166,7 @@ export function createLineChart({ points, kind, markers = [], height = 300, aria
       const y = scaleY(value);
       grid.append(
         s("line", { x1: MARGIN.left, x2: width - MARGIN.right, y1: y, y2: y }),
-        s("text", { x: MARGIN.left - 8, y: y + 4, "text-anchor": "end", class: "chart-tick" }, fmtNumber(value, decimals)),
+        s("text", { x: MARGIN.left - 8, y: y + 4, "text-anchor": "end", class: "chart-tick" }, formatTick(value, decimals)),
       );
     }
     const axis = s("g", { class: "chart-axis" }, s("line", { x1: MARGIN.left, x2: width - MARGIN.right, y1: bottom, y2: bottom }));

@@ -287,6 +287,18 @@ class PagesTests(ArchivedCase):
         self.assertTrue(index["is_index"])
         self.assertEqual(index["events"], [])
 
+    def test_capitalizacao_por_dia_soma_as_classes_a_empresa(self):
+        path = self.root / "snapshots/2026-10-27.json"
+        snapshot = json.loads(path.read_text(encoding="utf-8"))
+        items = {i["code"]: i for i in snapshot["instruments"]}
+        items["NEWTE"]["market_cap"] = 1000.5
+        items["ACSCP"].update(asset_type="class", owner_company_code="NEWTE", market_cap=200.25)
+        path.write_text(json.dumps(snapshot), encoding="utf-8")
+        out, _ = self.build()
+        page = json.loads((out / "instruments/newte.json").read_text(encoding="utf-8"))
+        # Só o dia com snapshot aparece.
+        self.assertEqual(page["daily_cap"], [{"date": "2026-10-27", "market_cap": 1200.75, "classes_market_cap": 200.25}])
+
     def test_a_api_distingue_os_tres_tipos(self):
         path = self.root / "instruments.json"
         registry = json.loads(path.read_text(encoding="utf-8"))

@@ -44,7 +44,7 @@ code { background: rgba(127, 127, 127, 0.2); padding: 0.1em 0.3em; border-radius
 <li><a href="latest.json"><code>latest.json</code></a>: o último dia arquivado, com o resumo do fecho.</li>
 <li><a href="dates.json"><code>dates.json</code></a>: todos os dias arquivados.</li>
 <li><a href="instruments.json"><code>instruments.json</code></a>: os instrumentos e o seu slug.</li>
-<li><code>instruments/{slug}.json</code>: metadados, série diária e eventos de cada instrumento.</li>
+<li><code>instruments/{slug}.json</code>: metadados, série diária, capitalização por dia e eventos de cada instrumento.</li>
 <li><a href="badge.json"><code>badge.json</code></a>: estado para um selo do shields.io.</li>
 </ul>
 <p>Estes ficheiros do repositório também estão aqui, com o mesmo caminho: <code>daily/ohlc.csv</code>,
@@ -80,6 +80,27 @@ def _event_json(event):
         "document_id": event.document_id,
         "notes": event.notes,
     }
+
+
+def _cap_series(repo, dates):
+    """Capitalização no fecho; empresas incluem classes."""
+    series = {}
+    for date in dates:
+        snapshot = repo.read_json(repo.snapshot_rel(parse_date(date)), exact=True)
+        if snapshot is None:
+            continue
+        classes = {}
+        for item in snapshot["instruments"]:
+            if item["asset_type"] == "class":
+                parent = (item["owner_company_code"], "company")
+                classes[parent] = classes.get(parent, 0) + item["market_cap"]
+        for item in snapshot["instruments"]:
+            key = (item["code"], item["asset_type"])
+            extra = classes.get(key, 0)
+            series.setdefault(key, []).append(
+                {"date": date, "market_cap": item["market_cap"] + extra, "classes_market_cap": extra}
+            )
+    return series
 
 
 def _badge(last, now):
@@ -192,6 +213,7 @@ def build_pages(repo, out, now, repository=None, web=None):
             {"code": k[0], "asset_type": k[1], "name": known.get(k, {}).get("name"), "slug": slugs[k]} for k in keys
         ],
     }
+    caps = _cap_series(repo, dates)
     for key in keys:
         meta = known.get(key, {})
         files[f"instruments/{slugs[key]}.json"] = {
@@ -204,6 +226,7 @@ def build_pages(repo, out, now, repository=None, web=None):
             "owner_company_code": meta.get("owner_company_code"),
             "daily": _series(ohlc, key),
             "daily_adjusted": _series(adjusted, key),
+            "daily_cap": caps.get(key, []),
             "events": [_event_json(e) for e in events if e.key == key],
         }
     files["badge.json"] = _badge(last, now)
