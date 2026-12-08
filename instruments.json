@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-07",
-  "snapshot_at": "2026-12-07T23:05:00Z",
+  "snapshot_date": "2026-12-08",
+  "snapshot_at": "2026-12-08T23:05:00Z",
   "instruments": [
     {
       "code": "2020T",
@@ -10,10 +10,10 @@
       "is_index": false,
       "is_share_class": false,
       "owner_company_code": null,
-      "price": 9.91,
+      "price": 9.06,
       "shares_total": 500000,
-      "shares_in_circulation": 329195,
-      "market_cap": 3262322.45,
+      "shares_in_circulation": 352950,
+      "market_cap": 3197727,
       "slug": "2020t"
     },
     {
@@ -23,10 +23,10 @@
       "is_index": false,
       "is_share_class": true,
       "owner_company_code": "2020T",
-      "price": 2.59,
+      "price": 2.44,
       "shares_total": 500000,
-      "shares_in_circulation": 236488,
-      "market_cap": 612503.92,
+      "shares_in_circulation": 239793,
+      "market_cap": 585094.92,
       "slug": "20tnv"
     },
     {
@@ -36,10 +36,10 @@
       "is_index": false,
       "is_share_class": true,
       "owner_company_code": "ACHIP",
-      "price": 1.13,
+      "price": 1.24,
       "shares_total": 700000,
       "shares_in_circulation": 326195,
-      "market_cap": 368600.35,
+      "market_cap": 404481.8,
       "slug": "accnv"
     },
     {
@@ -49,10 +49,10 @@
       "is_index": false,
       "is_share_class": false,
       "owner_company_code": "ACHIP",
-      "price": 0.53,
+      "price": 0.46,
       "shares_total": 100000,
       "shares_in_circulation": 6802,
-      "market_cap": 3605.06,
+      "market_cap": 3128.92,
       "slug": "acfcp"
     },
     {
@@ -62,7 +62,7 @@
       "is_index": false,
       "is_share_class": false,
       "owner_company_code": "ACHIP",
-      "price": 0.4,
+      "price": 0.39,
       "shares_total": 50000,
       "shares_in_circulation": 0,
       "market_cap": 0,
@@ -75,10 +75,10 @@
       "is_index": false,
       "is_share_class": false,
       "owner_company_code": null,
-      "price": 13.43,
+      "price": 11.92,
       "shares_total": 125000,
       "shares_in_circulation": 57537,
-      "market_cap": 772721.91,
+      "market_cap": 685841.04,
       "slug": "achip"
     },
     {
@@ -101,10 +101,10 @@
       "is_index": false,
       "is_share_class": false,
       "owner_company_code": "ACHIP",
-      "price": 0.37,
+      "price": 0.32,
       "shares_total": 500000,
-      "shares_in_circulation": 86364,
-      "market_cap": 31954.68,
+      "shares_in_circulation": 47476,
+      "market_cap": 15192.32,
       "slug": "acscp"
     },
     {
@@ -114,10 +114,10 @@
       "is_index": false,
       "is_share_class": false,
       "owner_company_code": "ACHIP",
-      "price": 1.04,
+      "price": 0.82,
       "shares_total": 100000,
-      "shares_in_circulation": 26441,
-      "market_cap": 27498.64,
+      "shares_in_circulation": 12185,
+      "market_cap": 9991.7,
       "slug": "acslb"
     },
     {
@@ -127,10 +127,10 @@
       "is_index": false,
       "is_share_class": false,
       "owner_company_code": "CREFA",
-      "price": 2.96,
+      "price": 2.9,
       "shares_total": 1000000,
-      "shares_in_circulation": 211683,
-      "market_cap": 626581.68,
+      "shares_in_circulation": 212539,
+      "market_cap": 616363.1,
       "slug": "cediv"
     },
     {
@@ -140,10 +140,10 @@
       "is_index": false,
       "is_share_class": false,
       "owner_company_code": null,
-      "price": 1.93,
+      "price": 2.02,
       "shares_total": 750000,
-      "shares_in_circulation": 189795,
-      "market_cap": 366304.35,
+      "shares_in_circulation": 198386,
+      "market_cap": 400739.72,
       "slug": "crefa"
     },
     {
@@ -153,10 +153,10 @@
       "is_index": false,
       "is_share_class": false,
       "owner_company_code": null,
-      "price": 17.27,
+      "price": 17.75,
       "shares_total": 300000,
-      "shares_in_circulation": 225632,
-      "market_cap": 3896664.64,
+      "shares_in_circulation": 229593,
+      "market_cap": 4075275.75,
       "slug": "newte"
     },
     {
@@ -166,10 +166,10 @@
       "is_index": false,
       "is_share_class": true,
       "owner_company_code": "NEWTE",
-      "price": 1.23,
+      "price": 1.29,
       "shares_total": 1000000,
-      "shares_in_circulation": 575982,
-      "market_cap": 708457.86,
+      "shares_in_circulation": 576178,
+      "market_cap": 743269.62,
       "slug": "ntenv"
     },
     {
@@ -179,10 +179,10 @@
       "is_index": true,
       "is_share_class": false,
       "owner_company_code": "P&PEP",
-      "price": 212.23,
+      "price": 222.86,
       "shares_total": 100000000,
-      "shares_in_circulation": 3916,
-      "market_cap": 831092.68,
+      "shares_in_circulation": 3915,
+      "market_cap": 872496.9,
       "slug": "p-and-p10"
     },
     {
@@ -192,10 +192,10 @@
       "is_index": false,
       "is_share_class": false,
       "owner_company_code": null,
-      "price": 5.18,
+      "price": 5.17,
       "shares_total": 1000,
       "shares_in_circulation": 999,
-      "market_cap": 5174.82,
+      "market_cap": 5164.83,
       "slug": "p-and-pep"
     },
     {
@@ -205,10 +205,10 @@
       "is_index": false,
       "is_share_class": true,
       "owner_company_code": "P&PEP",
-      "price": 1.98,
+      "price": 2.09,
       "shares_total": 750000,
-      "shares_in_circulation": 677611,
-      "market_cap": 1341669.78,
+      "shares_in_circulation": 750000,
+      "market_cap": 1567500,
       "slug": "p-and-pnv"
     },
     {
@@ -218,10 +218,10 @@
       "is_index": true,
       "is_share_class": false,
       "owner_company_code": "P&PEP",
-      "price": 1105.21,
+      "price": 1051.13,
       "shares_total": 100000000,
       "shares_in_circulation": 81,
-      "market_cap": 89522.01,
+      "market_cap": 85141.53,
       "slug": "ppa10"
     },
     {
@@ -231,10 +231,10 @@
       "is_index": false,
       "is_share_class": false,
       "owner_company_code": null,
-      "price": 0.52,
+      "price": 0.53,
       "shares_total": 50000,
       "shares_in_circulation": 26911,
-      "market_cap": 13993.72,
+      "market_cap": 14262.83,
       "slug": "stmep"
     },
     {
@@ -244,11 +244,24 @@
       "is_index": false,
       "is_share_class": false,
       "owner_company_code": "ACHIP",
-      "price": 1.73,
+      "price": 1.68,
       "shares_total": 750000,
-      "shares_in_circulation": 180419,
-      "market_cap": 312124.87,
+      "shares_in_circulation": 183377,
+      "market_cap": 308073.36,
       "slug": "token"
+    },
+    {
+      "code": "TRUTH",
+      "name": "TruthFirmaDeAdvogados",
+      "asset_type": "company",
+      "is_index": false,
+      "is_share_class": false,
+      "owner_company_code": null,
+      "price": 1.07,
+      "shares_total": 750000,
+      "shares_in_circulation": 295881,
+      "market_cap": 316592.67,
+      "slug": "truth"
     },
     {
       "code": "XBLAW",
@@ -257,10 +270,10 @@
       "is_index": false,
       "is_share_class": false,
       "owner_company_code": null,
-      "price": 3.17,
+      "price": 3.08,
       "shares_total": 500000,
-      "shares_in_circulation": 271266,
-      "market_cap": 859913.22,
+      "shares_in_circulation": 267458,
+      "market_cap": 823770.64,
       "slug": "xblaw"
     }
   ]

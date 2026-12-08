@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "market_cap_available": true,
+  "indices": [
+    {
+      "code": "P&P10",
+      "name": "Índice P&P10",
+      "open": 212.24,
+      "close": 222.86,
+      "change_pct": 5
+    },
+    {
+      "code": "PPA10",
+      "name": "Índice P&P Ativos 10",
+      "open": 1105.21,
+      "close": 1051.13,
+      "change_pct": -4.89
+    }
+  ],
+  "biggest_riser": {
+    "code": "TRUTH",
+    "asset_type": "company",
+    "name": "TruthFirmaDeAdvogados",
+    "open": 0.84,
+    "close": 1.07,
+    "change_pct": 27.38
+  },
+  "biggest_faller": {
+    "code": "ACSLB",
+    "asset_type": "asset",
+    "name": "Benfica",
+    "open": 1.03,
+    "close": 0.82,
+    "change_pct": -20.39
+  },
+  "calm_day": false,
+  "top_market_cap": [
+    {
+      "rank": 1,
+      "code": "NEWTE",
+      "name": "NovaTecnologia,S.A.",
+      "market_cap": 4818545.37
+    },
+    {
+      "rank": 2,
+      "code": "2020T",
+      "name": "2020investimentos",
+      "market_cap": 3782821.92
+    },
+    {
+      "rank": 3,
+      "code": "P&PEP",
+      "name": "Padrões&Pobres,E.P.",
+      "market_cap": 1572664.83
+    }
+  ],
+  "total_market_cap": 12819720.82,
+  "companies_count": 8
+}
