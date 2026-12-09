@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "market_cap_available": true,
+  "indices": [
+    {
+      "code": "P&P10",
+      "name": "Índice P&P10",
+      "open": 222.87,
+      "close": 211.76,
+      "change_pct": -4.98
+    },
+    {
+      "code": "PPA10",
+      "name": "Índice P&P Ativos 10",
+      "open": 1051.13,
+      "close": 1034.52,
+      "change_pct": -1.58
+    }
+  ],
+  "biggest_riser": {
+    "code": "ACSLB",
+    "asset_type": "asset",
+    "name": "Benfica",
+    "open": 0.81,
+    "close": 0.86,
+    "change_pct": 6.17
+  },
+  "biggest_faller": {
+    "code": "ACFCP",
+    "asset_type": "asset",
+    "name": "Porto",
+    "open": 0.46,
+    "close": 0.4,
+    "change_pct": -13.04
+  },
+  "calm_day": false,
+  "top_market_cap": [
+    {
+      "rank": 1,
+      "code": "NEWTE",
+      "name": "NovaTecnologia,S.A.",
+      "market_cap": 4377726.81
+    },
+    {
+      "rank": 2,
+      "code": "2020T",
+      "name": "2020investimentos",
+      "market_cap": 3657700.23
+    },
+    {
+      "rank": 3,
+      "code": "P&PEP",
+      "name": "Padrões&Pobres,E.P.",
+      "market_cap": 1464561.8
+    }
+  ],
+  "total_market_cap": 12181256.86,
+  "companies_count": 8
+}
