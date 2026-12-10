@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "market_cap_available": true,
+  "indices": [
+    {
+      "code": "P&P10",
+      "name": "Índice P&P10",
+      "open": 211.76,
+      "close": 218.05,
+      "change_pct": 2.97
+    },
+    {
+      "code": "PPA10",
+      "name": "Índice P&P Ativos 10",
+      "open": 1034.52,
+      "close": 1064.14,
+      "change_pct": 2.86
+    }
+  ],
+  "biggest_riser": {
+    "code": "STMEP",
+    "asset_type": "company",
+    "name": "SurvivalTM,E.P.",
+    "open": 0.51,
+    "close": 0.57,
+    "change_pct": 11.76
+  },
+  "biggest_faller": {
+    "code": "NTENV",
+    "asset_type": "class",
+    "name": "NovaTecnologiaClasseNV",
+    "open": 1.3,
+    "close": 1.2,
+    "change_pct": -7.69
+  },
+  "calm_day": false,
+  "top_market_cap": [
+    {
+      "rank": 1,
+      "code": "NEWTE",
+      "name": "NovaTecnologia,S.A.",
+      "market_cap": 4411806.72
+    },
+    {
+      "rank": 2,
+      "code": "2020T",
+      "name": "2020investimentos",
+      "market_cap": 3827419.75
+    },
+    {
+      "rank": 3,
+      "code": "P&PEP",
+      "name": "Padrões&Pobres,E.P.",
+      "market_cap": 1385892.39
+    }
+  ],
+  "total_market_cap": 12542990.04,
+  "companies_count": 8
+}

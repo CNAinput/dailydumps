@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "payouts": [
+    {
+      "code": "2020T",
+      "asset_type": "company",
+      "paid_at": "2026-12-10T23:00:21Z",
+      "percentage": 35,
+      "pool": 127499.31,
+      "total_paid": 127499.32,
+      "beneficiaries": 8,
+      "average": 15937.42,
+      "total_shares": 362803,
+      "origin": "bot",
+      "payments": [
+        {
+          "beneficiary": "KingBJ",
+          "kind": "pessoal",
+          "shares": 173155,
+          "amount": 60851.6
+        },
+        {
+          "beneficiary": "CREFA",
+          "kind": "empresa",
+          "shares": 70997,
+          "amount": 24950.37
+        },
+        {
+          "beneficiary": "ssslav7",
+          "kind": "pessoal",
+          "shares": 48505,
+          "amount": 17046.04
+        },
+        {
+          "beneficiary": "ACHIP",
+          "kind": "empresa",
+          "shares": 48058,
+          "amount": 16888.95
+        },
+        {
+          "beneficiary": "PedroniXL",
+          "kind": "pessoal",
+          "shares": 12542,
+          "amount": 4407.62
+        },
+        {
+          "beneficiary": "batata.j22",
+          "kind": "pessoal",
+          "shares": 5150,
+          "amount": 1809.86
+        },
+        {
+          "beneficiary": "GamerA21",
+          "kind": "pessoal",
+          "shares": 3654,
+          "amount": 1284.12
+        },
+        {
+          "beneficiary": "Rodezz",
+          "kind": "pessoal",
+          "shares": 742,
+          "amount": 260.76
+        }
+      ]
+    }
+  ]
+}
