@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "market_cap_available": true,
+  "indices": [
+    {
+      "code": "P&P10",
+      "name": "Índice P&P10",
+      "open": 213.24,
+      "close": 212.37,
+      "change_pct": -0.41
+    },
+    {
+      "code": "PPA10",
+      "name": "Índice P&P Ativos 10",
+      "open": 1104.31,
+      "close": 1045.94,
+      "change_pct": -5.29
+    }
+  ],
+  "biggest_riser": {
+    "code": "TOKEN",
+    "asset_type": "asset",
+    "name": "ChipToken",
+    "open": 1.7,
+    "close": 1.9,
+    "change_pct": 11.76
+  },
+  "biggest_faller": {
+    "code": "CEDIV",
+    "asset_type": "asset",
+    "name": "CreditosEmDividendos",
+    "open": 3.22,
+    "close": 2.88,
+    "change_pct": -10.56
+  },
+  "calm_day": false,
+  "top_market_cap": [
+    {
+      "rank": 1,
+      "code": "NEWTE",
+      "name": "NovaTecnologia,S.A.",
+      "market_cap": 4043619.04
+    },
+    {
+      "rank": 2,
+      "code": "2020T",
+      "name": "2020investimentos",
+      "market_cap": 3951367.11
+    },
+    {
+      "rank": 3,
+      "code": "P&PEP",
+      "name": "Padrões&Pobres,E.P.",
+      "market_cap": 1407079.77
+    }
+  ],
+  "total_market_cap": 12216078.1,
+  "companies_count": 8
+}
