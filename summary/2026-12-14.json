@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "market_cap_available": true,
+  "indices": [
+    {
+      "code": "P&P10",
+      "name": "Índice P&P10",
+      "open": 225.55,
+      "close": 235.66,
+      "change_pct": 4.48
+    },
+    {
+      "code": "PPA10",
+      "name": "Índice P&P Ativos 10",
+      "open": 1061.36,
+      "close": 1088.17,
+      "change_pct": 2.53
+    }
+  ],
+  "biggest_riser": {
+    "code": "CREFA",
+    "asset_type": "company",
+    "name": "CréditoFácil",
+    "open": 1.71,
+    "close": 2.06,
+    "change_pct": 20.47
+  },
+  "biggest_faller": {
+    "code": "ACCNV",
+    "asset_type": "class",
+    "name": "AtivosDoChipClasseNaoVotante",
+    "open": 1.31,
+    "close": 1.24,
+    "change_pct": -5.34
+  },
+  "calm_day": false,
+  "top_market_cap": [
+    {
+      "rank": 1,
+      "code": "NEWTE",
+      "name": "NovaTecnologia,S.A.",
+      "market_cap": 4721729.45
+    },
+    {
+      "rank": 2,
+      "code": "2020T",
+      "name": "2020investimentos",
+      "market_cap": 4188528.36
+    },
+    {
+      "rank": 3,
+      "code": "P&PEP",
+      "name": "Padrões&Pobres,E.P.",
+      "market_cap": 1444693.12
+    }
+  ],
+  "total_market_cap": 13555979.85,
+  "companies_count": 8
+}
