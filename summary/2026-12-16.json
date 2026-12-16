@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "market_cap_available": true,
+  "indices": [
+    {
+      "code": "P&P10",
+      "name": "Índice P&P10",
+      "open": 240.02,
+      "close": 238.63,
+      "change_pct": -0.58
+    },
+    {
+      "code": "PPA10",
+      "name": "Índice P&P Ativos 10",
+      "open": 1274.98,
+      "close": 1176.7,
+      "change_pct": -7.71
+    }
+  ],
+  "biggest_riser": {
+    "code": "P&PEP",
+    "asset_type": "company",
+    "name": "Padrões&Pobres,E.P.",
+    "open": 5.18,
+    "close": 5.63,
+    "change_pct": 8.69
+  },
+  "biggest_faller": {
+    "code": "ACFFC",
+    "asset_type": "asset",
+    "name": "FIFA/EAFC",
+    "open": 0.28,
+    "close": 0.26,
+    "change_pct": -7.14
+  },
+  "calm_day": false,
+  "top_market_cap": [
+    {
+      "rank": 1,
+      "code": "NEWTE",
+      "name": "NovaTecnologia,S.A.",
+      "market_cap": 4851373.58
+    },
+    {
+      "rank": 2,
+      "code": "2020T",
+      "name": "2020investimentos",
+      "market_cap": 4370882.25
+    },
+    {
+      "rank": 3,
+      "code": "ACHIP",
+      "name": "AtivosDoChip,S.A.",
+      "market_cap": 1285674.88
+    }
+  ],
+  "total_market_cap": 13726527.72,
+  "companies_count": 8
+}
