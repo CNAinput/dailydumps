@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "market_cap_available": true,
+  "indices": [
+    {
+      "code": "P&P10",
+      "name": "Índice P&P10",
+      "open": 238.57,
+      "close": 240.12,
+      "change_pct": 0.65
+    },
+    {
+      "code": "PPA10",
+      "name": "Índice P&P Ativos 10",
+      "open": 1176.7,
+      "close": 1091.18,
+      "change_pct": -7.27
+    }
+  ],
+  "biggest_riser": {
+    "code": "CREFA",
+    "asset_type": "company",
+    "name": "CréditoFácil",
+    "open": 2.05,
+    "close": 2.29,
+    "change_pct": 11.71
+  },
+  "biggest_faller": {
+    "code": "STMEP",
+    "asset_type": "company",
+    "name": "SurvivalTM,E.P.",
+    "open": 0.54,
+    "close": 0.46,
+    "change_pct": -14.81
+  },
+  "calm_day": false,
+  "top_market_cap": [
+    {
+      "rank": 1,
+      "code": "NEWTE",
+      "name": "NovaTecnologia,S.A.",
+      "market_cap": 4967052.66
+    },
+    {
+      "rank": 2,
+      "code": "2020T",
+      "name": "2020investimentos",
+      "market_cap": 4433721.53
+    },
+    {
+      "rank": 3,
+      "code": "ACHIP",
+      "name": "AtivosDoChip,S.A.",
+      "market_cap": 1164855.53
+    }
+  ],
+  "total_market_cap": 13812061.57,
+  "companies_count": 8
+}
