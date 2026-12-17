@@ -15,3 +15,5 @@ date,code,asset_type,event,factor,shares_before,shares_after,document_id,notes
 2026-12-05,CEDIV,asset,ipo,,,1000000,,IPO do ativo da CREFA.
 2026-12-05,TOKEN,asset,ipo,,,750000,,IPO do ativo da ACHIP.
 2026-12-05,XBLAW,company,ipo,,,500000,,
+2026-12-06,CREFA,company,issuance,,100000,750000,,Emissão de 650000 shares.
+2026-12-08,TRUTH,company,ipo,,,750000,,
