@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-21",
+  "market_cap_available": true,
+  "indices": [
+    {
+      "code": "P&P10",
+      "name": "Índice P&P10",
+      "open": 276.42,
+      "close": 293.27,
+      "change_pct": 6.1
+    },
+    {
+      "code": "PPA10",
+      "name": "Índice P&P Ativos 10",
+      "open": 1105.5,
+      "close": 1001.15,
+      "change_pct": -9.44
+    }
+  ],
+  "biggest_riser": {
+    "code": "NEWTE",
+    "asset_type": "company",
+    "name": "NovaTecnologia,S.A.",
+    "open": 20.06,
+    "close": 22.7,
+    "change_pct": 13.16
+  },
+  "biggest_faller": {
+    "code": "STMEP",
+    "asset_type": "company",
+    "name": "SurvivalTM,E.P.",
+    "open": 0.44,
+    "close": 0.38,
+    "change_pct": -13.64
+  },
+  "calm_day": false,
+  "top_market_cap": [
+    {
+      "rank": 1,
+      "code": "NEWTE",
+      "name": "NovaTecnologia,S.A.",
+      "market_cap": 6868644.14
+    },
+    {
+      "rank": 2,
+      "code": "2020T",
+      "name": "2020investimentos",
+      "market_cap": 5302622.22
+    },
+    {
+      "rank": 3,
+      "code": "ACHIP",
+      "name": "AtivosDoChip,S.A.",
+      "market_cap": 1343943.34
+    }
+  ],
+  "total_market_cap": 16869353.91,
+  "companies_count": 8
+}
