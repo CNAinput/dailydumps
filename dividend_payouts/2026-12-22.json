@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-22",
+  "payouts": [
+    {
+      "code": "NEWTE",
+      "asset_type": "company",
+      "paid_at": "2026-12-22T23:00:50Z",
+      "percentage": 25,
+      "pool": 53630.14,
+      "total_paid": 53630.12,
+      "beneficiaries": 9,
+      "average": 5958.9,
+      "total_shares": 262309,
+      "origin": "bot",
+      "payments": [
+        {
+          "beneficiary": "2020T",
+          "kind": "empresa",
+          "shares": 127368,
+          "amount": 26040.9
+        },
+        {
+          "beneficiary": "CREFA",
+          "kind": "empresa",
+          "shares": 54518,
+          "amount": 11146.43
+        },
+        {
+          "beneficiary": "ACHIP",
+          "kind": "empresa",
+          "shares": 37274,
+          "amount": 7620.82
+        },
+        {
+          "beneficiary": "ssslav7",
+          "kind": "pessoal",
+          "shares": 36442,
+          "amount": 7450.71
+        },
+        {
+          "beneficiary": "KingBJ",
+          "kind": "pessoal",
+          "shares": 3600,
+          "amount": 736.03
+        },
+        {
+          "beneficiary": "batata.j22",
+          "kind": "pessoal",
+          "shares": 2398,
+          "amount": 490.28
+        },
+        {
+          "beneficiary": "dani",
+          "kind": "pessoal",
+          "shares": 452,
+          "amount": 92.41
+        },
+        {
+          "beneficiary": "Rodezz",
+          "kind": "pessoal",
+          "shares": 256,
+          "amount": 52.34
+        },
+        {
+          "beneficiary": "Estado",
+          "kind": "estado",
+          "shares": 1,
+          "amount": 0.2
+        }
+      ]
+    }
+  ]
+}
