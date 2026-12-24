@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-24",
+  "market_cap_available": true,
+  "indices": [
+    {
+      "code": "P&P10",
+      "name": "Índice P&P10",
+      "open": 297.46,
+      "close": 307.53,
+      "change_pct": 3.39
+    },
+    {
+      "code": "PPA10",
+      "name": "Índice P&P Ativos 10",
+      "open": 991.86,
+      "close": 977.4,
+      "change_pct": -1.46
+    }
+  ],
+  "biggest_riser": {
+    "code": "XBLAW",
+    "asset_type": "company",
+    "name": "XBLawServices",
+    "open": 2.46,
+    "close": 2.68,
+    "change_pct": 8.94
+  },
+  "biggest_faller": {
+    "code": "ACSLB",
+    "asset_type": "asset",
+    "name": "Benfica",
+    "open": 0.74,
+    "close": 0.68,
+    "change_pct": -8.11
+  },
+  "calm_day": false,
+  "top_market_cap": [
+    {
+      "rank": 1,
+      "code": "NEWTE",
+      "name": "NovaTecnologia,S.A.",
+      "market_cap": 8015584
+    },
+    {
+      "rank": 2,
+      "code": "2020T",
+      "name": "2020investimentos",
+      "market_cap": 5169784.19
+    },
+    {
+      "rank": 3,
+      "code": "ACHIP",
+      "name": "AtivosDoChip,S.A.",
+      "market_cap": 1374142.57
+    }
+  ],
+  "total_market_cap": 17690146.65,
+  "companies_count": 8
+}
