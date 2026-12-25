@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-25",
+  "payouts": [
+    {
+      "code": "2020T",
+      "asset_type": "company",
+      "paid_at": "2026-12-25T23:00:50Z",
+      "percentage": 35,
+      "pool": 147655.04,
+      "total_paid": 147655.05,
+      "beneficiaries": 8,
+      "average": 18456.88,
+      "total_shares": 419405,
+      "origin": "bot",
+      "payments": [
+        {
+          "beneficiary": "KingBJ",
+          "kind": "pessoal",
+          "shares": 192081,
+          "amount": 67623.72
+        },
+        {
+          "beneficiary": "CREFA",
+          "kind": "empresa",
+          "shares": 91992,
+          "amount": 32386.55
+        },
+        {
+          "beneficiary": "ACHIP",
+          "kind": "empresa",
+          "shares": 54230,
+          "amount": 19092.13
+        },
+        {
+          "beneficiary": "ssslav7",
+          "kind": "pessoal",
+          "shares": 53963,
+          "amount": 18998.13
+        },
+        {
+          "beneficiary": "PedroniXL",
+          "kind": "pessoal",
+          "shares": 12042,
+          "amount": 4239.49
+        },
+        {
+          "beneficiary": "batata.j22",
+          "kind": "pessoal",
+          "shares": 9705,
+          "amount": 3416.73
+        },
+        {
+          "beneficiary": "GamerA21",
+          "kind": "pessoal",
+          "shares": 4650,
+          "amount": 1637.07
+        },
+        {
+          "beneficiary": "Rodezz",
+          "kind": "pessoal",
+          "shares": 742,
+          "amount": 261.23
+        }
+      ]
+    },
+    {
+      "code": "ACHIP",
+      "asset_type": "company",
+      "paid_at": "2026-12-25T23:00:51Z",
+      "percentage": 30,
+      "pool": 33257.54,
+      "total_paid": 33257.54,
+      "beneficiaries": 7,
+      "average": 4751.08,
+      "total_shares": 68367,
+      "origin": "bot",
+      "payments": [
+        {
+          "beneficiary": "2020T",
+          "kind": "empresa",
+          "shares": 29142,
+          "amount": 14176.3
+        },
+        {
+          "beneficiary": "Chip_12",
+          "kind": "pessoal",
+          "shares": 22517,
+          "amount": 10953.53
+        },
+        {
+          "beneficiary": "CREFA",
+          "kind": "empresa",
+          "shares": 9522,
+          "amount": 4632.03
+        },
+        {
+          "beneficiary": "ssslav7",
+          "kind": "pessoal",
+          "shares": 4640,
+          "amount": 2257.16
+        },
+        {
+          "beneficiary": "GamerA21",
+          "kind": "pessoal",
+          "shares": 1410,
+          "amount": 685.9
+        },
+        {
+          "beneficiary": "batata.j22",
+          "kind": "pessoal",
+          "shares": 712,
+          "amount": 346.36
+        },
+        {
+          "beneficiary": "Rodezz",
+          "kind": "pessoal",
+          "shares": 424,
+          "amount": 206.26
+        }
+      ]
+    },
+    {
+      "code": "CEDIV",
+      "asset_type": "asset",
+      "paid_at": "2026-12-25T23:00:53Z",
+      "percentage": 30,
+      "pool": 48636.29,
+      "total_paid": 48636.29,
+      "beneficiaries": 9,
+      "average": 5404.03,
+      "total_shares": 252328,
+      "origin": "bot",
+      "payments": [
+        {
+          "beneficiary": "2020T",
+          "kind": "empresa",
+          "shares": 126885,
+          "amount": 24457.12
+        },
+        {
+          "beneficiary": "ACHIP",
+          "kind": "empresa",
+          "shares": 61019,
+          "amount": 11761.43
+        },
+        {
+          "beneficiary": "ssslav7",
+          "kind": "pessoal",
+          "shares": 19748,
+          "amount": 3806.43
+        },
+        {
+          "beneficiary": "CREFA",
+          "kind": "empresa",
+          "shares": 17600,
+          "amount": 3392.4
+        },
+        {
+          "beneficiary": "batata.j22",
+          "kind": "pessoal",
+          "shares": 11812,
+          "amount": 2276.77
+        },
+        {
+          "beneficiary": "PedroniXL",
+          "kind": "pessoal",
+          "shares": 7349,
+          "amount": 1416.52
+        },
+        {
+          "beneficiary": "GamerA21",
+          "kind": "pessoal",
+          "shares": 3731,
+          "amount": 719.15
+        },
+        {
+          "beneficiary": "Chip_12",
+          "kind": "pessoal",
+          "shares": 3267,
+          "amount": 629.72
+        },
+        {
+          "beneficiary": "Rodezz",
+          "kind": "pessoal",
+          "shares": 917,
+          "amount": 176.75
+        }
+      ]
+    }
+  ]
+}
