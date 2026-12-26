@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-26",
+  "payouts": [
+    {
+      "code": "P&PNV",
+      "asset_type": "class",
+      "paid_at": "2026-12-26T23:00:50Z",
+      "percentage": 50,
+      "pool": 5518.87,
+      "total_paid": 5518.87,
+      "beneficiaries": 8,
+      "average": 689.86,
+      "total_shares": 728580,
+      "origin": "bot",
+      "payments": [
+        {
+          "beneficiary": "2020T",
+          "kind": "empresa",
+          "shares": 391652,
+          "amount": 2966.7
+        },
+        {
+          "beneficiary": "CREFA",
+          "kind": "empresa",
+          "shares": 135946,
+          "amount": 1029.77
+        },
+        {
+          "beneficiary": "ssslav7",
+          "kind": "pessoal",
+          "shares": 132049,
+          "amount": 1000.25
+        },
+        {
+          "beneficiary": "ACHIP",
+          "kind": "empresa",
+          "shares": 40965,
+          "amount": 310.3
+        },
+        {
+          "beneficiary": "batata.j22",
+          "kind": "pessoal",
+          "shares": 21532,
+          "amount": 163.1
+        },
+        {
+          "beneficiary": "PedroniXL",
+          "kind": "pessoal",
+          "shares": 4239,
+          "amount": 32.11
+        },
+        {
+          "beneficiary": "GamerA21",
+          "kind": "pessoal",
+          "shares": 1397,
+          "amount": 10.58
+        },
+        {
+          "beneficiary": "dani",
+          "kind": "pessoal",
+          "shares": 800,
+          "amount": 6.06
+        }
+      ]
+    }
+  ]
+}

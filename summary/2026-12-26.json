@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-26",
+  "market_cap_available": true,
+  "indices": [
+    {
+      "code": "P&P10",
+      "name": "Índice P&P10",
+      "open": 319.74,
+      "close": 314.13,
+      "change_pct": -1.75
+    },
+    {
+      "code": "PPA10",
+      "name": "Índice P&P Ativos 10",
+      "open": 940.89,
+      "close": 951.95,
+      "change_pct": 1.18
+    }
+  ],
+  "biggest_riser": {
+    "code": "TRUTH",
+    "asset_type": "company",
+    "name": "TruthFirmaDeAdvogados",
+    "open": 0.92,
+    "close": 0.96,
+    "change_pct": 4.35
+  },
+  "biggest_faller": {
+    "code": "STMEP",
+    "asset_type": "company",
+    "name": "SurvivalTM,E.P.",
+    "open": 0.34,
+    "close": 0.32,
+    "change_pct": -5.88
+  },
+  "calm_day": false,
+  "top_market_cap": [
+    {
+      "rank": 1,
+      "code": "NEWTE",
+      "name": "NovaTecnologia,S.A.",
+      "market_cap": 8553738.64
+    },
+    {
+      "rank": 2,
+      "code": "2020T",
+      "name": "2020investimentos",
+      "market_cap": 5092347.6
+    },
+    {
+      "rank": 3,
+      "code": "ACHIP",
+      "name": "AtivosDoChip,S.A.",
+      "market_cap": 1371191.91
+    }
+  ],
+  "total_market_cap": 18069521.52,
+  "companies_count": 8
+}
