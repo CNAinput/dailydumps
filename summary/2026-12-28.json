@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-28",
+  "market_cap_available": true,
+  "indices": [
+    {
+      "code": "P&P10",
+      "name": "Índice P&P10",
+      "open": 325.47,
+      "close": 327.29,
+      "change_pct": 0.56
+    },
+    {
+      "code": "PPA10",
+      "name": "Índice P&P Ativos 10",
+      "open": 939.66,
+      "close": 922.87,
+      "change_pct": -1.79
+    }
+  ],
+  "biggest_riser": {
+    "code": "ACHIP",
+    "asset_type": "company",
+    "name": "AtivosDoChip,S.A.",
+    "open": 15.11,
+    "close": 17.15,
+    "change_pct": 13.5
+  },
+  "biggest_faller": {
+    "code": "P&PNV",
+    "asset_type": "class",
+    "name": "P&P-ClasseNãoVotante",
+    "open": 1.41,
+    "close": 1.28,
+    "change_pct": -9.22
+  },
+  "calm_day": false,
+  "top_market_cap": [
+    {
+      "rank": 1,
+      "code": "NEWTE",
+      "name": "NovaTecnologia,S.A.",
+      "market_cap": 9025939.17
+    },
+    {
+      "rank": 2,
+      "code": "2020T",
+      "name": "2020investimentos",
+      "market_cap": 5329894.61
+    },
+    {
+      "rank": 3,
+      "code": "ACHIP",
+      "name": "AtivosDoChip,S.A.",
+      "market_cap": 1510732.37
+    }
+  ],
+  "total_market_cap": 18826777.23,
+  "companies_count": 8
+}
