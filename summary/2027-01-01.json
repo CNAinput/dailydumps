@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-01",
+  "market_cap_available": true,
+  "indices": [
+    {
+      "code": "P&P10",
+      "name": "Índice P&P10",
+      "open": 342.65,
+      "close": 357.78,
+      "change_pct": 4.42
+    },
+    {
+      "code": "PPA10",
+      "name": "Índice P&P Ativos 10",
+      "open": 876.12,
+      "close": 1225.97,
+      "change_pct": 39.93
+    }
+  ],
+  "biggest_riser": {
+    "code": "CEDIV",
+    "asset_type": "asset",
+    "name": "CreditosEmDividendos",
+    "open": 1.74,
+    "close": 3.07,
+    "change_pct": 76.44
+  },
+  "biggest_faller": {
+    "code": "TRUTH",
+    "asset_type": "company",
+    "name": "TruthFirmaDeAdvogados",
+    "open": 0.82,
+    "close": 0.77,
+    "change_pct": -6.1
+  },
+  "calm_day": false,
+  "top_market_cap": [
+    {
+      "rank": 1,
+      "code": "NEWTE",
+      "name": "NovaTecnologia,S.A.",
+      "market_cap": 10291669.84
+    },
+    {
+      "rank": 2,
+      "code": "2020T",
+      "name": "2020investimentos",
+      "market_cap": 5514457.82
+    },
+    {
+      "rank": 3,
+      "code": "ACHIP",
+      "name": "AtivosDoChip,S.A.",
+      "market_cap": 1711151
+    }
+  ],
+  "total_market_cap": 20580535.21,
+  "companies_count": 8
+}

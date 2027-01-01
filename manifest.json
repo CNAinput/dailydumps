@@ -798,6 +798,14 @@
       "source": "daily",
       "partial": false,
       "dividend_payouts": 0
+    },
+    "2027-01-01": {
+      "generated_at": "2027-01-01T23:05:17Z",
+      "rows": 566,
+      "sha256": "783e835aa6d777027be2cc803d817156252b95da6f9dc6a75e717921b593a125",
+      "source": "daily",
+      "partial": false,
+      "dividend_payouts": 1
     }
   }
 }
